@@ -1,476 +1,265 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Player Hub | Heat_In_The_Desert_Guy</title>
-    <!-- Frameworks & Fonts -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .font-brand { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .animate-spin-slow { animation: spin-slow 10s linear infinite; }
-        
-        .bg-desert-gradient {
-            background: radial-gradient(circle at center, rgba(255, 62, 62, 0.15) 0%, transparent 40%), 
-                        radial-gradient(circle at 20% 30%, rgba(112, 0, 255, 0.12) 0%, transparent 30%);
-        }
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="A browser-based audio suite with local music, worldwide radio, open-licensed audio, streaming embeds and a 3D visualizer.">
+  <title>Audio Lab | Heat In The Desert Guy</title>
+  <link rel="icon" href="data:image/webp;base64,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" type="image/webp">
+<style data-suite-shared>
+:root{color-scheme:dark;--bg:#080d16;--bg2:#0c1421;--panel:#111b2b;--panel2:#152235;--line:#26364b;--text:#eef3fb;--muted:#91a0b5;--blue:#3b82f6;--cyan:#22d3ee;--purple:#8b5cf6;--green:#32c58a;--red:#f16c75;--shadow:0 18px 55px rgba(0,0,0,.24);--radius:22px;--radius-sm:14px;--max:1320px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.075),transparent 30%),radial-gradient(ellipse at 90% 4%,rgba(59,130,246,.13),transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 78%)}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.suite-header{height:74px;position:fixed;z-index:1000;inset:0 0 auto;background:rgba(8,13,22,.86);backdrop-filter:blur(20px);border-bottom:1px solid rgba(148,163,184,.16)}.suite-header-inner{max-width:var(--max);height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}.brand-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(59,130,246,.08)}.brand-copy{display:grid;line-height:1.16;min-width:0}.brand-copy strong{font-size:12px;letter-spacing:.04em;white-space:nowrap}.brand-copy small{color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-top:5px}.suite-nav{display:flex;align-items:center;gap:7px}.suite-nav a,.icon-btn,.clock-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:#bac7d8;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;transition:.18s ease}.suite-nav a:hover,.suite-nav a[aria-current=page],.icon-btn:hover{color:#fff;border-color:rgba(59,130,246,.56);background:rgba(59,130,246,.13);transform:translateY(-1px)}.clock-chip{color:#d8e2ef;font-variant-numeric:tabular-nums}.clock-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.icon-btn{width:40px;padding:0;font-size:15px}.mobile-menu{display:none}.page{max-width:var(--max);margin:0 auto;padding:108px 24px 120px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#76c7ff;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(34px,5vw,58px);margin:13px 0 15px}h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px}h3{font-size:19px;margin:0 0 8px}.lede{max-width:760px;color:var(--muted);font-size:15px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}.page-head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.panel{background:linear-gradient(145deg,rgba(21,34,53,.9),rgba(14,22,35,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-pad{padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-title{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#b9c9dd}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text);text-decoration:none;font-size:12px;font-weight:800;transition:.18s ease}.btn:hover{border-color:rgba(59,130,246,.65);background:rgba(59,130,246,.14);transform:translateY(-1px)}.btn-primary{background:linear-gradient(135deg,#3478ef,#2458ce);border-color:#367ef8;color:white;box-shadow:0 10px 24px rgba(37,99,235,.22)}.btn-primary:hover{background:linear-gradient(135deg,#4a8dff,#2c68e9)}.btn-quiet{background:transparent}.btn-danger{border-color:rgba(241,108,117,.3);color:#ff9da4}.field,.select{width:100%;min-height:44px;background:#0b1421;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:0 13px;outline:none}.field:focus,.select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}.label{display:block;color:#aab8ca;font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:8px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:6px 10px;border-radius:999px;color:#bac7d8;font-size:10px;font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}.grid{display:grid;gap:16px}.two-col{grid-template-columns: minmax(0,1.4fr) minmax(300px,.8fr)}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}.notice{border:1px solid rgba(34,211,238,.2);border-radius:14px;padding:13px 15px;background:rgba(34,211,238,.055);color:#b4cfdf;font-size:11px}.notice.warning{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.06);color:#f3d9a8}.notice.danger{border-color:rgba(241,108,117,.25);background:rgba(241,108,117,.06);color:#f2b5ba}.divider{height:1px;background:var(--line);margin:16px 0}.empty{border:1px dashed #34465d;border-radius:16px;padding:32px;text-align:center;color:var(--muted);background:rgba(255,255,255,.018)}.footer{max-width:var(--max);margin:0 auto;padding:20px 24px 28px;border-top:1px solid rgba(148,163,184,.12);display:flex;justify-content:space-between;gap:12px;color:#718096;font-size:10px}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* light palette persists across suite pages */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--bg2:#edf2f8;--panel:#fff;--panel2:#f8fbff;--line:#dce4ef;--text:#152033;--muted:#64748b;--shadow:0 14px 40px rgba(15,23,42,.08)}html[data-theme="light"] body{background:radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.1),transparent 30%),#f4f7fb;color:var(--text)}html[data-theme="light"] .suite-header{background:rgba(248,250,253,.9)}html[data-theme="light"] .suite-nav a,html[data-theme="light"] .icon-btn,html[data-theme="light"] .clock-chip,html[data-theme="light"] .btn{color:#334155;background:rgba(255,255,255,.8)}html[data-theme="light"] .panel{background:linear-gradient(145deg,#fff,#f8fbff)}html[data-theme="light"] .field,html[data-theme="light"] .select{background:#fff;color:#152033}html[data-theme="light"] .section-title,html[data-theme="light"] .label{color:#475569}html[data-theme="light"] .notice{color:#155e75}html[data-theme="light"] .notice.warning{color:#854d0e}html[data-theme="light"] .notice.danger{color:#9f1239}
+@media(max-width:900px){.suite-header-inner{padding:0 16px}.suite-nav a{padding:0 10px}.two-col{grid-template-columns:1fr}.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:100px 16px 96px}.page-head{align-items:flex-start;flex-direction:column}.page-head-actions{width:100%}}
+@media(max-width:620px){.suite-header{height:66px}.brand-avatar{width:36px;height:36px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.suite-header-inner{gap:8px}.clock-chip{min-height:36px;padding:0 9px;font-size:10px}.suite-nav{gap:5px}.suite-nav a{width:36px;height:36px;min-height:36px;padding:0;font-size:0}.suite-nav a .nav-icon{font-size:14px}.suite-nav a .nav-label{display:none}.suite-nav a[aria-current=page]{box-shadow:inset 0 0 0 1px rgba(59,130,246,.22)}.theme-btn{width:36px;height:36px;min-height:36px}.page{padding:88px 13px 90px}.panel-pad{padding:16px}.three-col{grid-template-columns:1fr}.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding:17px 14px;flex-direction:column}.page-head-actions .btn{flex:1}.lede{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-        /* Custom range styling */
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 12px;
-            width: 12px;
-            border-radius: 50%;
-            background: #ef4444;
-            cursor: pointer;
-        }
 
-        .dark-mode { background-color: #050507; color: #f1f5f9; }
-        .light-mode { background-color: #f1f5f9; color: #0f172a; }
-        
-        .transition-theme { transition: background-color 0.5s ease, color 0.5s ease; }
-    </style>
+/* Unified creator-suite navigation: same boxed controls on every tool page. */
+.suite-nav a,.suite-nav .clock-chip,.suite-nav .icon-btn{border-radius:12px!important;}
+.suite-nav .clock-chip{min-width:126px;}
+.suite-nav .clock-label{font-size:9px;letter-spacing:.08em;color:var(--muted);font-weight:800;}
+.suite-nav .tool-divider{display:block;width:1px;height:26px;margin:0 2px;background:var(--line);}
+.suite-nav a[aria-current="page"]{border-color:rgba(34,211,238,.5);background:rgba(37,99,235,.14);color:var(--text);}
+@media(max-width:980px){.suite-nav{gap:6px}.suite-nav a{width:40px;height:40px;min-height:40px;padding:0!important;justify-content:center}.suite-nav .nav-label{display:none}.suite-nav .nav-icon{font-size:15px}.suite-nav .clock-chip{min-width:126px}}
+@media(max-width:720px){.suite-nav .clock-label{display:none}.suite-nav .clock-chip{min-width:92px;width:auto;height:40px;min-height:40px;padding:0 9px!important;gap:7px}.suite-nav .clock-chip time{font-size:10px}}
+@media(max-width:420px){.suite-header{height:auto!important}.suite-header-inner{height:auto!important;min-height:66px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}.suite-nav{width:100%;justify-content:space-between}.page{padding-top:132px!important}}
+
+</style>
+  <style>
+    .audio-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.82fr);gap:18px;align-items:start}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);padding:10px 13px;border-radius:12px;font-size:11px;font-weight:800}.tab.active{color:#fff;background:rgba(59,130,246,.2);border-color:rgba(59,130,246,.55)}.dropzone{border:1px dashed #3b5573;border-radius:17px;padding:24px;text-align:center;background:rgba(59,130,246,.045);transition:.2s}.dropzone.drag{border-color:var(--cyan);background:rgba(34,211,238,.1)}.drop-icon{font-size:27px;margin-bottom:8px}.search-row{display:flex;gap:9px;align-items:center;margin-bottom:15px}.search-row .field{flex:1}.track-list{display:grid;gap:8px}.track-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.track-row.playing{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.06)}.track-art{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(59,130,246,.28),rgba(139,92,246,.24));font-size:18px}.track-info{min-width:0}.track-info strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-info small{color:var(--muted);font-size:10px}.track-actions{display:flex;align-items:center;gap:6px}.mini-btn{width:33px;height:33px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)}.mini-btn:hover,.mini-btn.active{color:#fff;border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.15)}.station-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.station-card{display:flex;gap:11px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);border-radius:15px;padding:12px;background:rgba(255,255,255,.025);color:var(--text);min-width:0}.station-card:hover{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.06)}.station-logo{width:42px;height:42px;flex:none;border-radius:11px;background:#1a293d;display:grid;place-items:center;overflow:hidden}.station-logo img{width:100%;height:100%;object-fit:cover}.station-card strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.station-card small{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-panel{position:sticky;top:92px;overflow:hidden}.viz-wrap{position:relative;height:220px;background:radial-gradient(ellipse at 50% 70%,rgba(59,130,246,.19),transparent 58%),linear-gradient(145deg,#091321,#0d1930);border-radius:17px;overflow:hidden;border:1px solid rgba(59,130,246,.16)}#vizCanvas{width:100%;height:100%;display:block}.viz-overlay{position:absolute;left:14px;top:13px;font-size:9px;letter-spacing:.14em;color:#93aac7;text-transform:uppercase;font-weight:800;pointer-events:none}.playing-meta{display:flex;align-items:center;gap:13px;margin:17px 0}.record-disc{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;border:5px solid #26364b;background:radial-gradient(circle,#111c2c 0 15%,#273750 16% 18%,#0a1422 19% 100%);box-shadow:0 0 24px rgba(34,211,238,.1);font-size:18px}.record-disc.spin{animation:disc-spin 6s linear infinite}@keyframes disc-spin{to{transform:rotate(360deg)}}.playing-title{min-width:0}.playing-title strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.playing-title small{color:var(--muted);font-size:11px}.transport{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px 0}.transport .play-main{width:49px;height:49px;border-radius:50%;border:0;background:linear-gradient(145deg,#4d91ff,#2863df);color:white;font-size:17px;box-shadow:0 10px 22px rgba(37,99,235,.25)}.transport .mini-btn{width:39px;height:39px}.range-line{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}.range-line input{flex:1;accent-color:var(--cyan);min-width:0}.volume-line{display:flex;align-items:center;gap:12px;margin-top:12px}.volume-line input{flex:1;accent-color:var(--blue)}.player-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.feature-tile{padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:15px}.feature-tile b{display:block;font-size:11px;margin:7px 0 3px}.feature-tile small{font-size:9px;color:var(--muted)}.pad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.pad{min-height:90px;padding:12px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(59,130,246,.12),rgba(139,92,246,.06));color:var(--text);text-align:left}.pad:active{transform:scale(.97)}.pad span{display:block;font-size:22px}.pad strong{display:block;font-size:10px;margin-top:6px}.pad small{color:var(--muted);font-size:9px}.embed-frame{width:100%;height:390px;border:1px solid var(--line);border-radius:16px;background:#08111f}.source-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(255,255,255,.025)}.source-card strong{display:block;font-size:12px}.source-card p{font-size:10px;color:var(--muted);margin:5px 0 12px}.split-fields{display:grid;grid-template-columns:1fr 180px;gap:10px}.range-chip{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
+    @media(max-width:950px){.audio-layout{grid-template-columns:1fr}.now-panel{position:static}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.station-grid{grid-template-columns:1fr}.pad-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.split-fields{grid-template-columns:1fr}.viz-wrap{height:185px}.track-row{grid-template-columns:38px minmax(0,1fr) auto}.track-art{width:38px;height:38px}.track-actions .mini-btn:last-child{display:none}}
+  </style>
 </head>
-<body class="dark-mode transition-theme overflow-x-hidden">
+<body>
+  <header class="suite-header"><div class="suite-header-inner">
+    <a class="brand" href="index.html"><img class="brand-avatar" src="data:image/webp;base64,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" alt="Heat In The Desert Guy avatar"><span class="brand-copy"><strong>HEAT_IN_THE_DESERT_GUY</strong><small>Creator Hub · Audio Lab</small></span></a>
+    <nav class="suite-nav" data-suite-nav aria-label="Creator tools">
+      <span class="clock-chip" title="Your local time"><i class="dot"></i><span class="clock-label">LOCAL TIME</span><time data-live-clock>--:--:--</time></span>
+      <a href="pulsepath/index.html" title="PulsePath"><span class="nav-icon">✣</span><span class="nav-label">PulsePath</span></a>
+      <a href="mp3%20player.html" title="Music"><span class="nav-icon">♫</span><span class="nav-label">Music</span></a>
+      <a href="XboxGREPfdowngrader.html" title="Xbox"><span class="nav-icon">⊗</span><span class="nav-label">Xbox</span></a>
+      <a href="faceswapv1.html" title="AI Swap"><span class="nav-icon">✧</span><span class="nav-label">AI Swap</span></a>
+      <span class="tool-divider" aria-hidden="true"></span>
+      <button class="icon-btn theme-btn" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">☼</button>
+    </nav>
+  </div></header>
 
-    <!-- HEADER DOCK -->
-    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-[2000] border-b border-white/10 backdrop-blur-xl py-3 px-6 flex justify-between items-center bg-[#050507]/80">
-        <div class="flex items-center gap-4">
-            <span id="clock" class="bg-black/40 border border-white/10 text-[11px] font-mono px-3 py-1.5 rounded-lg text-red-500">
-                00:00:00
-            </span>
-        </div>
-        
-        <div class="flex items-center gap-2">
-            <a href="https://heatinthedesertguy.netlify.app/" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-red-500 hover:text-white transition-all" title="Home">
-                <i data-lucide="home" class="w-[18px]"></i>
-            </a>
-            <a href="https://heatinthedesertguy.netlify.app/pulsepathv02#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-red-500 hover:text-white transition-all" title="PulsePath">
-                <i data-lucide="heart-pulse" class="w-[18px]"></i>
-            </a>
-            <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-red-500 hover:text-white transition-all" title="Music">
-                <i data-lucide="disc" class="w-[18px]"></i>
-            </a>
-            <a href="https://heatinthedesertguy.netlify.app/XboxGREPfdowngrader.html" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-red-500 hover:text-white transition-all" title="Xbox">
-                <i data-lucide="disc" class="w-[18px] rotate-45"></i>
-            </a>
-            <a href="https://heatinthedesertguy.netlify.app/faceswapv1.html" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-red-500 hover:text-white transition-all" title="AI Swap">
-                <i data-lucide="wand-2" class="w-[18px]"></i>
-            </a>
-            <div class="w-[1px] h-6 bg-white/10 mx-2"></div>
-            <button id="themeToggle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-amber-400 hover:scale-110 transition-all">
-                <i data-lucide="sun" class="w-[18px]"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="relative pt-32 pb-20 px-6 overflow-hidden text-center">
-        <div id="bgPulse" class="absolute inset-0 z-0 pointer-events-none opacity-40 bg-desert-gradient animate-[spin_20s_linear_infinite]"></div>
-
-        <div class="relative z-10 max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-8 px-8 py-3 bg-white/5 border border-white/10 backdrop-blur-2xl rounded-full mb-8 shadow-2xl relative font-brand">
-                <div class="flex items-baseline gap-1.5">
-                    <span class="text-xl font-bold text-red-500">106</span>
-                    <span class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Subs</span>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                    <span class="text-xl font-bold text-red-500">24</span>
-                    <span class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Videos</span>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                    <span class="text-xl font-bold text-red-500">91.8K</span>
-                    <span class="text-[10px] uppercase font-bold opacity-50 tracking-widest">Views</span>
-                </div>
-                <button id="refreshStats" class="absolute -right-12 text-slate-500 hover:text-red-500 transition-all">
-                    <i data-lucide="refresh-cw" class="w-[18px]"></i>
-                </button>
-            </div>
-
-            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight font-brand text-white">
-                Heat_In_The_Desert_Guy
-            </h1>
-            <p class="text-lg opacity-60 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Exploring the digital desert. Content, tools, and updates from the frontline of creation.
-            </p>
-            
-            <div class="flex justify-center gap-4">
-                <a href="https://www.youtube.com/@Heat_In_The_Desert_Guy" target="_blank" class="px-10 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold transition-all shadow-xl flex items-center gap-2 no-underline font-brand">
-                    <i data-lucide="youtube" class="w-[20px]"></i> Subscribe
-                </a>
-            </div>
-        </div>
+  <main class="page">
+    <section class="page-head">
+      <div><span class="eyebrow">Creator tools · 01 / Audio suite</span><h1>Audio Lab<span style="color:var(--cyan)">.</span></h1><p class="lede">Your browser-based music workspace. Play your own library, discover radio worldwide, explore open-licensed audio, connect streaming services and build quick soundboards.</p></div>
+      <div class="page-head-actions"><span class="chip">LOCAL-FIRST LIBRARY</span><span class="chip">THREE.JS VISUALIZER</span></div>
     </section>
 
-    <!-- APP CONTENT AREA -->
-    <section class="max-w-7xl mx-auto px-6 pb-40">
-        <div class="bg-slate-900/40 border border-white/5 rounded-[40px] overflow-hidden backdrop-blur-md">
-            <div class="flex flex-col md:flex-row h-[700px]">
-                <!-- Nav Rail -->
-                <div class="w-full md:w-20 border-b md:border-b-0 md:border-r border-white/5 p-4 flex flex-row md:flex-col items-center gap-4">
-                    <button id="tabRadio" class="w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-red-600 text-white">
-                        <i data-lucide="globe" class="w-[24px]"></i>
-                    </button>
-                    <button id="tabPlayer" class="w-12 h-12 rounded-2xl flex items-center justify-center transition-all hover:bg-white/5 text-slate-400">
-                        <i data-lucide="music" class="w-[24px]"></i>
-                    </button>
-                </div>
-
-                <!-- List and Explorer -->
-                <div class="flex-1 flex flex-col min-w-0">
-                    <header class="p-6 border-b border-white/5 flex flex-col sm:flex-row gap-4 justify-between items-center">
-                        <div class="relative w-full max-w-sm">
-                            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-[18px]"></i>
-                            <input id="searchInput" type="text" placeholder="Search frequencies..."
-                                class="w-full bg-black/40 border border-white/10 rounded-full py-2.5 pl-12 pr-6 text-sm focus:border-red-500 outline-none">
-                        </div>
-                        <div id="countrySelectorContainer">
-                            <select id="countrySelect" class="bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs outline-none focus:border-red-500 font-brand">
-                                <!-- Options populated by JS -->
-                            </select>
-                        </div>
-                    </header>
-
-                    <div id="contentGrid" class="flex-1 overflow-y-auto p-6 scrollbar-hide grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 content-start">
-                        <!-- Items populated by JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="feature-grid" style="margin-bottom:18px">
+      <div class="feature-tile"><span>▣</span><b>Private local library</b><small>Files remain in this browser</small></div>
+      <div class="feature-tile"><span>◎</span><b>Worldwide radio</b><small>Stations from Radio Browser</small></div>
+      <div class="feature-tile"><span>◈</span><b>Open audio discovery</b><small>Creative Commons-filtered search</small></div>
+      <div class="feature-tile"><span>✦</span><b>3D sound visualizer</b><small>Motion responds to playback state</small></div>
     </section>
 
-    <!-- PLAYER CONTROLLER (FLOATING) -->
-    <footer class="fixed bottom-10 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-[2000]">
-        <div class="bg-slate-900/80 border border-white/10 backdrop-blur-2xl rounded-full px-8 py-4 flex items-center justify-between shadow-2xl">
-            <div class="flex items-center gap-4 w-1/3 min-w-0">
-                <div id="trackDisk" class="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden border border-white/10 bg-slate-800 transition-all">
-                    <i data-lucide="disc" id="diskIcon" class="text-red-500 w-[20px]"></i>
-                </div>
-                <div class="min-w-0 hidden sm:block">
-                    <h6 id="currentTrackTitle" class="text-sm font-bold truncate font-brand">The Desert Silence</h6>
-                    <p id="currentTrackArtist" class="text-[10px] text-red-500 font-bold uppercase tracking-widest truncate font-brand">Standby</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-6">
-                <button id="prevBtn" class="text-slate-500 hover:text-white transition-all"><i data-lucide="skip-back" class="w-[20px]"></i></button>
-                <button id="playBtn" class="w-14 h-14 bg-red-600 text-white rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-lg">
-                    <i data-lucide="play" id="playIcon" class="w-[28px] fill-white ml-1"></i>
-                </button>
-                <button id="nextBtn" class="text-slate-500 hover:text-white transition-all"><i data-lucide="skip-forward" class="w-[20px]"></i></button>
-            </div>
-
-            <div class="flex items-center gap-3 w-1/3 justify-end">
-                <i data-lucide="volume-2" class="text-slate-500 hidden sm:block w-[16px]"></i>
-                <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.7"
-                    class="w-20 accent-red-600 cursor-pointer h-1 bg-white/10 rounded-full appearance-none">
-            </div>
+    <div class="audio-layout">
+      <section class="panel panel-pad">
+        <div class="panel-head"><div><div class="section-title">Audio workspace</div><div class="tiny" style="margin-top:5px">Select a source or bring your own audio.</div></div><span id="libraryCount" class="chip">0 tracks</span></div>
+        <div class="tabs" role="tablist" aria-label="Audio sources">
+          <button class="tab active" data-tab="library" role="tab" aria-selected="true">♫ My library</button>
+          <button class="tab" data-tab="radio" role="tab" aria-selected="false">◎ Worldwide radio</button>
+          <button class="tab" data-tab="open" role="tab" aria-selected="false">◈ Open music</button>
+          <button class="tab" data-tab="services" role="tab" aria-selected="false">↗ Services</button>
+          <button class="tab" data-tab="soundboard" role="tab" aria-selected="false">▦ Soundboard</button>
         </div>
-        <div id="errorMessage" class="hidden absolute top-[-40px] left-1/2 -translate-x-1/2 text-xs font-bold text-red-500 bg-black/80 px-4 py-1.5 rounded-full border border-red-500/20 font-brand">
-            Stream blocked or offline.
+
+        <section id="tab-library" data-tab-panel="library">
+          <div class="dropzone" id="dropzone"><div class="drop-icon">⇧</div><h3 style="margin-bottom:4px">Drop audio files here</h3><p class="tiny">MP3, WAV, M4A, OGG, FLAC and other browser-supported formats.</p><label class="btn btn-primary" for="fileInput">＋ Add to library</label><input id="fileInput" class="sr-only" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg" multiple><p class="tiny" style="margin:12px 0 0">Stored locally in IndexedDB. Nothing is uploaded.</p></div>
+          <div class="search-row" style="margin-top:16px"><input class="field" id="librarySearch" type="search" placeholder="Search your library…"><button class="btn" id="showFavorites">☆ Favorites</button><button class="btn btn-quiet" id="clearSearch">All tracks</button></div>
+          <div class="panel-head"><span class="section-title">Your tracks</span><span id="libraryHint" class="tiny">Ready for your first upload</span></div>
+          <div class="track-list" id="libraryList"><div class="empty">Add audio files to create your private browser library.</div></div>
+        </section>
+
+        <section id="tab-radio" data-tab-panel="radio" class="hidden">
+          <div class="notice" style="margin-bottom:15px">Live radio is streamed directly from station providers. Availability and playback depend on each station's stream and region.</div>
+          <div class="split-fields" style="margin-bottom:12px"><div><label class="label" for="radioSearch">Find a station</label><input class="field" id="radioSearch" type="search" placeholder="Jazz, news, BBC, lo-fi…"></div><div><label class="label" for="countrySelect">Country</label><select class="select" id="countrySelect"><option value="">Loading countries…</option></select></div></div>
+          <div class="panel-head"><span class="section-title">Stations around the world</span><button class="btn" id="reloadRadio">↻ Refresh</button></div>
+          <div id="radioStatus" class="tiny" style="margin-bottom:12px">Loading the worldwide station directory…</div>
+          <div class="station-grid" id="radioResults"><div class="empty">Connecting to Radio Browser…</div></div>
+        </section>
+
+        <section id="tab-open" data-tab-panel="open" class="hidden">
+          <div class="notice" style="margin-bottom:15px">Searches Internet Archive's <b>opensource_audio</b> collection with a Creative Commons license filter. Check the item page and license details before reusing or redistributing a recording.</div>
+          <div class="search-row"><input id="openSearch" class="field" type="search" placeholder="Search open-licensed music and audio…"><button class="btn btn-primary" id="openSearchBtn">Search</button></div>
+          <div id="openStatus" class="tiny" style="margin-bottom:12px">Try a genre, artist, instrument or mood.</div>
+          <div id="openResults" class="track-list"><div class="empty">Open-licensed discovery will appear here.</div></div>
+        </section>
+
+        <section id="tab-services" data-tab-panel="services" class="hidden">
+          <div class="notice warning" style="margin-bottom:15px">Streaming services control their own playback, account checks and availability. This dock embeds official players where supported; it does not bypass subscriptions or DRM.</div>
+          <label class="label" for="serviceUrl">Paste a track, album, playlist or video URL</label>
+          <div class="search-row"><input id="serviceUrl" class="field" type="url" placeholder="Spotify, Apple Music, YouTube or YouTube Music link…"><button id="loadService" class="btn btn-primary">Load player</button></div>
+          <div class="three-col" style="margin-bottom:16px">
+            <div class="source-card"><strong>Spotify</strong><p>Official interactive embeds for supported tracks, albums, playlists and podcasts.</p><a class="tiny" href="https://developer.spotify.com/documentation/embeds" target="_blank" rel="noopener">Embed docs ↗</a></div>
+            <div class="source-card"><strong>Apple Music</strong><p>Preview playback, with full tracks for logged-in eligible subscribers.</p><a class="tiny" href="https://artists.apple.com/support/1117-apple-music-marketing-tools" target="_blank" rel="noopener">Apple player ↗</a></div>
+            <div class="source-card"><strong>YouTube / Music</strong><p>Embedded video player, when the video owner permits embedding.</p><a class="tiny" href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener">YouTube embeds ↗</a></div>
+          </div>
+          <div id="serviceMessage" class="tiny" style="margin-bottom:10px">Paste a supported link to load its official player.</div>
+          <div id="serviceEmbed" class="empty">Your streaming service player will appear here.</div>
+        </section>
+
+        <section id="tab-soundboard" data-tab-panel="soundboard" class="hidden">
+          <div class="panel-head"><div><div class="section-title">Quick soundboard</div><div class="tiny" style="margin-top:5px">12 synthesized pads, generated locally in your browser.</div></div><span class="chip">NO SAMPLES UPLOADED</span></div>
+          <div class="pad-grid" id="soundPads"></div>
+          <div class="divider"></div>
+          <div class="split-fields"><div><label class="label" for="customPad">Add your own sample to a pad</label><select id="customPad" class="select"></select></div><div><label class="label" for="padFile">Audio sample</label><input id="padFile" class="field" style="padding-top:9px" type="file" accept="audio/*"></div></div>
+          <p class="tiny" style="margin:10px 0 0">Custom soundboard samples are stored on this device only.</p>
+        </section>
+      </section>
+
+      <aside class="panel panel-pad now-panel">
+        <div class="panel-head"><div><div class="section-title">Now playing</div><div class="tiny" style="margin-top:5px">Live audio deck</div></div><span id="playbackBadge" class="chip">IDLE</span></div>
+        <div class="viz-wrap"><canvas id="vizCanvas" aria-label="Animated 3D audio visualization"></canvas><span class="viz-overlay">3D signal field · three.js</span></div>
+        <div class="playing-meta"><div class="record-disc" id="recordDisc">♫</div><div class="playing-title"><strong id="nowTitle">Nothing playing</strong><small id="nowArtist">Choose a local track or radio station</small></div></div>
+        <div class="range-line"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek audio"><span id="duration">0:00</span></div>
+        <div class="transport">
+          <button class="mini-btn" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">⤨</button>
+          <button class="mini-btn" id="prevBtn" title="Previous" aria-label="Previous">↶</button>
+          <button class="play-main" id="playBtn" title="Play" aria-label="Play">▶</button>
+          <button class="mini-btn" id="nextBtn" title="Next" aria-label="Next">↷</button>
+          <button class="mini-btn" id="repeatBtn" title="Repeat" aria-label="Repeat">↻</button>
         </div>
-    </footer>
+        <div class="volume-line"><span class="tiny">VOL</span><input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Volume"><span id="volumeValue" class="tiny">78%</span></div>
+        <div class="player-foot"><span id="audioStatus" class="status">Ready</span><button class="btn btn-quiet" id="stopBtn">■ Stop</button></div>
+        <div class="divider"></div>
+        <div class="panel-head"><span class="section-title">Quick controls</span><span class="tiny">Keyboard: Space / ← / →</span></div>
+        <div class="two-col" style="grid-template-columns:1fr 1fr;gap:8px">
+          <button class="btn" id="bassBtn">◖ Bass boost off</button><button class="btn" id="muteBtn">◌ Mute</button>
+        </div>
+        <p class="tiny" style="margin:12px 0 0">3D bars animate with playback. Browser security can restrict reading live frequency data from some external radio streams.</p>
+      </aside>
+    </div>
+    <p class="tiny" style="margin:18px 3px 0">This suite does not host or redistribute commercial music. External players remain governed by their providers' terms.</p>
+  </main>
 
-    <footer class="py-20 text-center opacity-30 text-[11px] uppercase tracking-[0.3em] font-bold font-brand">
-        &copy; 2025 Heat_In_The_Desert_Guy
-    </footer>
+  <audio id="localAudio" preload="metadata"></audio><audio id="streamAudio" preload="none"></audio>
+  <footer class="footer"><span>© 2026 Heat_In_The_Desert_Guy · Audio Lab</span><span>Built for the browser · Local-first by design</span></footer>
+  <script data-suite-shared>
+(() => {
+  const root = document.documentElement;
+  const themeKey = 'desert-suite-theme';
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem(themeKey, theme); } catch (_) {}
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.textContent = theme === 'dark' ? '☼' : '☾';
+    });
+  }
+  let theme = 'dark';
+  try { theme = localStorage.getItem(themeKey) || 'dark'; } catch (_) {}
+  setTheme(theme);
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-theme-toggle]');
+    if (toggle) setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  const clock = document.querySelector('[data-live-clock]');
+  if (clock) {
+    const update = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+    update(); window.setInterval(update, 1000);
+  }
+  const active = document.querySelector('[data-suite-nav]');
+  if (active) {
+    const path = location.pathname.toLowerCase();
+    active.querySelectorAll('a').forEach((link) => {
+      const target = new URL(link.href, location.href).pathname.toLowerCase();
+      if (target === path || (path === '/' && target.endsWith('/index.html'))) link.setAttribute('aria-current', 'page');
+    });
+  }
+})();
 
-    <script>
-        // --- State Management ---
-        const apiKey = ""; // Set API key for Gemini here
-        let activeTab = 'radio';
-        let isDarkMode = true;
-        let stations = [];
-        let countries = [];
-        let localTracks = [];
-        let currentTrack = null;
-        let isPlaying = false;
-        let searchQuery = "";
-        let selectedCountry = "US";
+</script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const state = { tab:'library', tracks:[], stations:[], openItems:[], favorites:new Set(), current:null, queue:[], queueIndex:-1, shuffle:false, repeat:false, showFavorites:false, radioCountry:'NL', radioSearch:'', bass:false, muted:false, playing:false, db:null, localUrl:null, activeAudio:null, pads:[], padAudio:null };
+    const localAudio = $('localAudio'), streamAudio = $('streamAudio');
+    const padDefs = [
+      ['Laser ping','✦',660,'laser'],['Retro coin','◉',880,'coin'],['Soft chime','♫',523,'chime'],['Alarm pulse','⚠',220,'alarm'],
+      ['Deep kick','●',80,'kick'],['Snare snap','▰',190,'snare'],['Clap','✋',420,'clap'],['Bass drop','⬇',55,'bass'],
+      ['Sci-fi sweep','〰',330,'sweep'],['Digital blip','⌁',990,'blip'],['Dark drone','◌',110,'drone'],['Bird tone','♬',740,'bird']
+    ];
+    function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function makeId(){return (crypto.randomUUID?.()||`trk-${Date.now()}-${Math.random().toString(16).slice(2)}`);}
+    function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return;}const req=indexedDB.open('DesertAudioLab',2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('tracks'))db.createObjectStore('tracks',{keyPath:'id'});if(!db.objectStoreNames.contains('pads'))db.createObjectStore('pads',{keyPath:'index'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+    function dbRequest(store,mode,operation){return new Promise((resolve,reject)=>{if(!state.db){resolve(null);return;}const tx=state.db.transaction(store,mode);const req=operation(tx.objectStore(store));req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+    async function initDB(){try{state.db=await openDB();if(!state.db){$('libraryHint').textContent='This browser cannot persist audio files; use a session library.';return;}const records=await dbRequest('tracks','readonly',s=>s.getAll());state.tracks=(records||[]).map(r=>({...r,url:URL.createObjectURL(r.blob)}));const pads=await dbRequest('pads','readonly',s=>s.getAll());state.pads=pads||[];renderLibrary();renderPads();$('libraryHint').textContent='Private to this browser · IndexedDB storage';}catch(err){console.warn('IndexedDB unavailable',err);$('libraryHint').textContent='Local session mode · storage unavailable';}}
+    function setTab(tab){state.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});document.querySelectorAll('[data-tab-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.tabPanel!==tab));if(tab==='radio'&&!state.stations.length)loadRadio();if(tab==='open'&&!state.openItems.length)searchOpenAudio();}
+    document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+    function fmtTime(sec){if(!Number.isFinite(sec)||sec<0)return'0:00';const m=Math.floor(sec/60),s=Math.floor(sec%60);return`${m}:${String(s).padStart(2,'0')}`;}
+    function fileTitle(name){return name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();}
+    async function addFiles(files){const valid=Array.from(files||[]).filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|m4a|aac|ogg|flac|opus|webm)$/i.test(f.name));if(!valid.length){$('audioStatus').textContent='No supported audio files selected';return;}for(const file of valid){const record={id:makeId(),name:fileTitle(file.name),artist:'Local file',filename:file.name,size:file.size,type:'local',blob:file,addedAt:Date.now(),duration:0};record.url=URL.createObjectURL(file);state.tracks.push(record);const probe=new Audio();probe.preload='metadata';probe.src=record.url;probe.onloadedmetadata=()=>{record.duration=probe.duration;renderLibrary();};try{await dbRequest('tracks','readwrite',s=>s.put({...record,url:undefined}));}catch(e){console.warn('Could not persist file',e);} }renderLibrary();$('audioStatus').textContent=`Added ${valid.length} file${valid.length===1?'':'s'}`;}
+    $('fileInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
+    const dropzone=$('dropzone');['dragenter','dragover'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.add('drag');}));['dragleave','drop'].forEach(ev=>dropzone.addEventListener(ev,e=>{e.preventDefault();dropzone.classList.remove('drag');}));dropzone.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+    function getFilteredTracks(){const q=$('librarySearch').value.trim().toLowerCase();return state.tracks.filter(t=>(!state.showFavorites||state.favorites.has(t.id))&&(!q||`${t.name} ${t.artist} ${t.filename}`.toLowerCase().includes(q)));}
+    function renderLibrary(){const list=$('libraryList'),tracks=getFilteredTracks();$('libraryCount').textContent=`${state.tracks.length} track${state.tracks.length===1?'':'s'}`;if(!tracks.length){list.innerHTML=`<div class="empty">${state.tracks.length?'No tracks match this filter.':'Add audio files to create your private browser library.'}</div>`;return;}list.innerHTML='';tracks.forEach(track=>{const row=document.createElement('div');row.className='track-row'+(state.current?.id===track.id?' playing':'');row.innerHTML=`<div class="track-art">♫</div><div class="track-info"><strong>${escapeHTML(track.name)}</strong><small>${escapeHTML(track.artist||'Local file')} · ${track.duration?fmtTime(track.duration):'Audio file'}</small></div><div class="track-actions"><button class="mini-btn ${state.favorites.has(track.id)?'active':''}" data-fav="${escapeHTML(track.id)}" title="Favorite">${state.favorites.has(track.id)?'★':'☆'}</button><button class="mini-btn" data-play="${escapeHTML(track.id)}" title="Play">▶</button><button class="mini-btn" data-delete="${escapeHTML(track.id)}" title="Remove">×</button></div>`;list.appendChild(row);});}
+    $('librarySearch').addEventListener('input',renderLibrary);$('showFavorites').addEventListener('click',()=>{state.showFavorites=!state.showFavorites;$('showFavorites').classList.toggle('btn-primary',state.showFavorites);renderLibrary();});$('clearSearch').addEventListener('click',()=>{$('librarySearch').value='';state.showFavorites=false;$('showFavorites').classList.remove('btn-primary');renderLibrary();});
+    $('libraryList').addEventListener('click',async e=>{const fav=e.target.closest('[data-fav]'),play=e.target.closest('[data-play]'),del=e.target.closest('[data-delete]');if(fav){const id=fav.dataset.fav;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);try{localStorage.setItem('desert-audio-favorites',JSON.stringify([...state.favorites]));}catch(_){}renderLibrary();}else if(play){const track=state.tracks.find(t=>t.id===play.dataset.play);if(track)playItem(track,'local',state.tracks);}else if(del){const id=del.dataset.delete;const track=state.tracks.find(t=>t.id===id);if(!track)return;if(state.current?.id===id)stopAudio();state.tracks=state.tracks.filter(t=>t.id!==id);if(track.url)URL.revokeObjectURL(track.url);try{await dbRequest('tracks','readwrite',s=>s.delete(id));}catch(_){}renderLibrary();}});
+    function setNow(item,type){state.current={...item,type};$('nowTitle').textContent=item.name||item.title||item.stationName||item.tags||'Audio stream';$('nowArtist').textContent=item.artist||item.creator||item.country||item.genre|| (type==='radio'?'Worldwide radio':'Local audio');$('recordDisc').classList.toggle('spin',state.playing);$('playbackBadge').textContent=type.toUpperCase();$('audioStatus').textContent='Ready';$('recordDisc').textContent='♫';}
+    function activeAudio(){return state.activeAudio;}
+    async function playItem(item,type,queue){stopAudio(false);let el=(type==='local')?localAudio:streamAudio;state.activeAudio=el;const src=type==='local'?item.url:item.url_resolved||item.url;if(!src){$('audioStatus').textContent='No audio stream URL available';return;}el.src=src;el.volume=state.muted?0:Number($('volumeSlider').value);el.load();setNow(item,type);if(queue){state.queue=queue;state.queueIndex=queue.findIndex(t=>t.id===item.id||t.stationuuid===item.stationuuid||t.identifier===item.identifier);}try{await el.play();state.playing=true;$('playBtn').textContent='Ⅱ';$('playbackBadge').textContent='PLAYING';$('audioStatus').textContent='Playing';$('recordDisc').classList.add('spin');}catch(err){state.playing=false;$('playBtn').textContent='▶';$('playbackBadge').textContent='READY';$('audioStatus').textContent=err?.name==='NotAllowedError'?'Press play to allow audio':'Stream unavailable · try another source';console.warn('Playback blocked or stream unavailable',err);}renderLibrary();}
+    function pauseAudio(){const el=activeAudio();if(el){el.pause();}state.playing=false;$('playBtn').textContent='▶';$('playbackBadge').textContent='PAUSED';$('recordDisc').classList.remove('spin');$('audioStatus').textContent='Paused';}
+    function stopAudio(update=true){[localAudio,streamAudio].forEach(el=>{el.pause();try{el.currentTime=0;}catch(_){}});state.playing=false;if(update){$('playBtn').textContent='▶';$('playbackBadge').textContent='IDLE';$('audioStatus').textContent='Stopped';$('recordDisc').classList.remove('spin');$('currentTime').textContent='0:00';$('seekBar').value=0;} }
+    function togglePlay(){const el=activeAudio();if(!el||!el.src){$('audioStatus').textContent='Choose audio first';return;}if(state.playing){pauseAudio();}else{el.play().then(()=>{state.playing=true;$('playBtn').textContent='Ⅱ';$('playbackBadge').textContent='PLAYING';$('recordDisc').classList.add('spin');$('audioStatus').textContent='Playing';}).catch(()=>{$('audioStatus').textContent='Playback could not start';});}}
+    function playNext(direction=1){if(!state.queue?.length){$('audioStatus').textContent='No queue for this source';return;}let index=state.queueIndex+direction;if(state.shuffle&&state.queue.length>1){index=Math.floor(Math.random()*state.queue.length);}else if(index<0)index=state.queue.length-1;else if(index>=state.queue.length)index=0;state.queueIndex=index;playItem(state.queue[index],state.current?.type||'local',state.queue);}
+    $('playBtn').addEventListener('click',togglePlay);$('stopBtn').addEventListener('click',()=>stopAudio());$('prevBtn').addEventListener('click',()=>playNext(-1));$('nextBtn').addEventListener('click',()=>playNext(1));$('shuffleBtn').addEventListener('click',()=>{state.shuffle=!state.shuffle;$('shuffleBtn').classList.toggle('active',state.shuffle);});$('repeatBtn').addEventListener('click',()=>{state.repeat=!state.repeat;$('repeatBtn').classList.toggle('active',state.repeat);});
+    [localAudio,streamAudio].forEach(el=>{el.addEventListener('timeupdate',()=>{if(state.activeAudio!==el)return;const d=el.duration||0;$('currentTime').textContent=fmtTime(el.currentTime);$('duration').textContent=fmtTime(d);$('seekBar').value=d?Math.round(el.currentTime/d*1000):0;});el.addEventListener('play',()=>{if(state.activeAudio===el){state.playing=true;$('playBtn').textContent='Ⅱ';$('playbackBadge').textContent='PLAYING';}});el.addEventListener('pause',()=>{if(state.activeAudio===el&&el.ended===false){state.playing=false;$('playBtn').textContent='▶';$('recordDisc').classList.remove('spin');}});el.addEventListener('ended',()=>{if(state.activeAudio!==el)return;if(state.repeat){el.currentTime=0;el.play().catch(()=>{});}else if(state.queue.length)playNext(1);else{state.playing=false;$('playBtn').textContent='▶';$('playbackBadge').textContent='ENDED';$('recordDisc').classList.remove('spin');}});el.addEventListener('error',()=>{if(state.activeAudio===el){state.playing=false;$('playbackBadge').textContent='ERROR';$('audioStatus').textContent='This stream could not be played. Try another station or source.';}});});
+    $('seekBar').addEventListener('input',()=>{const el=activeAudio();if(el?.duration)el.currentTime=(Number($('seekBar').value)/1000)*el.duration;});$('volumeSlider').addEventListener('input',()=>{const vol=Number($('volumeSlider').value);[localAudio,streamAudio].forEach(a=>a.volume=state.muted?0:vol);$('volumeValue').textContent=`${Math.round(vol*100)}%`;});$('muteBtn').addEventListener('click',()=>{state.muted=!state.muted;[localAudio,streamAudio].forEach(a=>a.volume=state.muted?0:Number($('volumeSlider').value));$('muteBtn').textContent=state.muted?'◉ Unmute':'◌ Mute';});$('bassBtn').addEventListener('click',()=>{state.bass=!state.bass;if(localBass)localBass.gain.setTargetAtTime(state.bass?8:0,soundCtxForVisualizer?.currentTime||0,.04);$('bassBtn').classList.toggle('btn-primary',state.bass);$('bassBtn').textContent=state.bass?'◖ Bass boost on':'◖ Bass boost off';const isLocal=state.activeAudio===localAudio;$('audioStatus').textContent=state.bass?(isLocal?'Bass EQ enabled · +8 dB low shelf':'Bass EQ enabled for local files; external streams are unchanged'): 'Bass EQ disabled';});
+    document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.code==='Space'){e.preventDefault();togglePlay();}if(e.code==='ArrowRight'){const el=activeAudio();if(el?.duration)el.currentTime=Math.min(el.duration,el.currentTime+5);}if(e.code==='ArrowLeft'){const el=activeAudio();if(el?.duration)el.currentTime=Math.max(0,el.currentTime-5);}});
 
-        const audio = new Audio();
-        audio.volume = 0.7;
+    async function loadRadio(){ $('radioStatus').textContent='Loading countries and stations…';try{const response=await fetch('https://de1.api.radio-browser.info/json/countries');if(!response.ok)throw new Error('Country directory unavailable');const countries=await response.json();countries.sort((a,b)=>(b.stationcount||0)-(a.stationcount||0));$('countrySelect').innerHTML=countries.filter(c=>c.iso_3166_1).map(c=>`<option value="${escapeHTML(c.iso_3166_1)}">${escapeHTML(c.name)} (${Number(c.stationcount||0).toLocaleString()})</option>`).join('');$('countrySelect').value=countries.some(c=>c.iso_3166_1==='NL')?'NL':(countries[0]?.iso_3166_1||'');state.radioCountry=$('countrySelect').value;await loadStations();}catch(err){$('radioStatus').textContent='Radio Browser could not be reached. You can still browse its directory in a new tab.';$('radioResults').innerHTML=`<div class="empty">Could not load station listings. <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Open Radio Browser ↗</a></div>`;}}
+    async function loadStations(){const country=state.radioCountry||$('countrySelect').value||'NL';$('radioStatus').textContent='Fetching stations…';$('radioResults').innerHTML='<div class="empty">Loading radio stations…</div>';try{const url=`https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/${encodeURIComponent(country)}?limit=36&hidebroken=true&order=clickcount&reverse=true`;const res=await fetch(url);if(!res.ok)throw new Error('Station query failed');state.stations=await res.json();renderStations();$('radioStatus').textContent=`${state.stations.length} stations loaded · Country: ${country}`;}catch(err){$('radioStatus').textContent='Station search failed. Try another country or open Radio Browser directly.';$('radioResults').innerHTML='<div class="empty">Radio directory temporarily unavailable.</div>';}}
+    function renderStations(){const q=state.radioSearch.toLowerCase();const found=state.stations.filter(s=>`${s.name||''} ${s.tags||''} ${s.country||''}`.toLowerCase().includes(q));$('radioResults').innerHTML='';if(!found.length){$('radioResults').innerHTML='<div class="empty">No stations found for that search.</div>';return;}found.forEach(s=>{const b=document.createElement('button');b.className='station-card';const logo=s.favicon?`<img loading="lazy" src="${escapeHTML(s.favicon)}" alt="" onerror="this.remove()">`:'<span>◉</span>';b.innerHTML=`<span class="station-logo">${logo}</span><span style="min-width:0"><strong>${escapeHTML(s.name||'Untitled station')}</strong><small>${escapeHTML(s.tags||s.country||'Radio stream')} · ${escapeHTML(s.codec||'audio')}</small></span>`;b.addEventListener('click',()=>playItem({...s,name:s.name,artist:s.tags||s.country},'radio',found));$('radioResults').appendChild(b);});}
+    $('countrySelect').addEventListener('change',()=>{state.radioCountry=$('countrySelect').value;loadStations();});$('radioSearch').addEventListener('input',()=>{state.radioSearch=$('radioSearch').value;renderStations();});$('reloadRadio').addEventListener('click',loadStations);
 
-        // --- DOM Cache ---
-        const dom = {
-            clock: document.getElementById('clock'),
-            themeToggle: document.getElementById('themeToggle'),
-            mainHeader: document.getElementById('mainHeader'),
-            tabRadio: document.getElementById('tabRadio'),
-            tabPlayer: document.getElementById('tabPlayer'),
-            searchInput: document.getElementById('searchInput'),
-            countrySelect: document.getElementById('countrySelect'),
-            countryContainer: document.getElementById('countrySelectorContainer'),
-            contentGrid: document.getElementById('contentGrid'),
-            playBtn: document.getElementById('playBtn'),
-            playIcon: document.getElementById('playIcon'),
-            volumeSlider: document.getElementById('volumeSlider'),
-            trackDisk: document.getElementById('trackDisk'),
-            diskIcon: document.getElementById('diskIcon'),
-            trackTitle: document.getElementById('currentTrackTitle'),
-            trackArtist: document.getElementById('currentTrackArtist'),
-            errorMessage: document.getElementById('errorMessage'),
-            refreshStats: document.getElementById('refreshStats')
-        };
+    async function searchOpenAudio(){const query=$('openSearch').value.trim();$('openStatus').textContent='Searching open-licensed audio…';$('openResults').innerHTML='<div class="empty">Searching Internet Archive…</div>';const qParts=['collection:opensource_audio','mediatype:audio','licenseurl:*creativecommons.org*'];if(query)qParts.push(`(${query.split(/\s+/).map(w=>`title:${JSON.stringify(w)} OR creator:${JSON.stringify(w)} OR subject:${JSON.stringify(w)}`).join(' AND ')})`);const params=new URLSearchParams();params.set('q',qParts.join(' AND '));['identifier','title','creator','licenseurl'].forEach(f=>params.append('fl[]',f));params.set('rows','30');params.set('page','1');params.set('output','json');try{const res=await fetch('https://archive.org/advancedsearch.php?'+params.toString());if(!res.ok)throw new Error('Archive search failed');const data=await res.json();state.openItems=data.response?.docs||[];renderOpenAudio();$('openStatus').textContent=`${state.openItems.length} possible matches · Creative Commons metadata filter`;}catch(err){$('openStatus').textContent='Internet Archive search unavailable. Open its audio collection directly.';$('openResults').innerHTML='<div class="empty"><a href="https://archive.org/details/opensource_audio" target="_blank" rel="noopener">Browse open-source audio on Internet Archive ↗</a></div>';}}
+    function renderOpenAudio(){const wrap=$('openResults');wrap.innerHTML='';if(!state.openItems.length){wrap.innerHTML='<div class="empty">No results. Try fewer search terms or browse the collection directly.</div>';return;}state.openItems.forEach(item=>{const row=document.createElement('div');row.className='track-row';row.innerHTML=`<div class="track-art">◈</div><div class="track-info"><strong>${escapeHTML(item.title||item.identifier)}</strong><small>${escapeHTML(item.creator||'Creator not listed')} · <span style="color:var(--green)">CC license metadata</span></small></div><div class="track-actions"><button class="mini-btn" data-ia-play="${escapeHTML(item.identifier)}" title="Play if direct audio file available">▶</button><a class="mini-btn" style="display:grid;place-items:center;text-decoration:none" href="https://archive.org/details/${encodeURIComponent(item.identifier)}" target="_blank" rel="noopener" title="Open item">↗</a></div>`;wrap.appendChild(row);});}
+    $('openSearchBtn').addEventListener('click',searchOpenAudio);$('openSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchOpenAudio();});
+    $('openResults').addEventListener('click',async e=>{const b=e.target.closest('[data-ia-play]');if(!b)return;const id=b.dataset.iaPlay;b.disabled=true;b.textContent='…';try{const r=await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`);if(!r.ok)throw new Error('Metadata unavailable');const meta=await r.json();const files=(meta.files||[]).filter(f=>/\.(mp3|ogg|m4a|wav)$/i.test(f.name||'')&&!f['private']&&!f['source']).sort((a,b)=>(Number(b.size)||0)-(Number(a.size)||0));const audioFile=files[0];if(!audioFile)throw new Error('No direct audio file listed');const url=`https://archive.org/download/${encodeURIComponent(id)}/${encodeURIComponent(audioFile.name)}`;playItem({id,identifier:id,name:meta.metadata?.title||id,artist:meta.metadata?.creator||'Internet Archive',url},'open',null);}catch(err){$('audioStatus').textContent='No playable direct audio file found. Open the Archive item to check formats and license.';window.open(`https://archive.org/details/${encodeURIComponent(id)}`,'_blank','noopener');}finally{b.disabled=false;b.textContent='▶';}});
 
-        // --- Initialization ---
-        function init() {
-            lucide.createIcons();
-            startClock();
-            loadCountries();
-            loadStations(selectedCountry);
-            setupListeners();
-        }
+    function serviceEmbed(url){let parsed;try{parsed=new URL(url);}catch(_){throw new Error('Enter a valid service URL.');}const host=parsed.hostname.toLowerCase();if(host==='open.spotify.com'||host.endsWith('.spotify.com')){const parts=parsed.pathname.split('/').filter(Boolean);const index=parts.findIndex(p=>['track','album','playlist','artist','episode','show'].includes(p));if(index<0||!parts[index+1])throw new Error('Use a Spotify track, album, playlist, artist, episode or show link.');return{src:`https://open.spotify.com/embed/${parts[index]}/${encodeURIComponent(parts[index+1])}`,title:'Spotify embed',height:352};}if(host==='music.apple.com'||host==='embed.music.apple.com'){const path=parsed.pathname.replace(/^\/embed(?=\/)/,'');return{src:`https://embed.music.apple.com${path}${parsed.search}`,title:'Apple Music embed',height:450};}if(['youtu.be','www.youtube.com','youtube.com','music.youtube.com','m.youtube.com'].includes(host)){let id=host==='youtu.be'?parsed.pathname.slice(1):parsed.searchParams.get('v');const list=parsed.searchParams.get('list');if(!id&&!list)throw new Error('Use a YouTube video or playlist link.');const src=id?`https://www.youtube.com/embed/${encodeURIComponent(id)}${list?`?list=${encodeURIComponent(list)}`:''}`:`https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(list)}`;return{src,title:'YouTube player',height:390};}throw new Error('Supported links: Spotify, Apple Music, YouTube and YouTube Music.');}
+    $('loadService').addEventListener('click',()=>{const mount=$('serviceEmbed'),msg=$('serviceMessage');try{const cfg=serviceEmbed($('serviceUrl').value.trim());const frame=document.createElement('iframe');frame.className='embed-frame';frame.src=cfg.src;frame.title=cfg.title;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.style.height=cfg.height+'px';mount.className='';mount.innerHTML='';mount.appendChild(frame);msg.textContent=`Loaded ${cfg.title}. Playback and availability are managed by the provider.`;}catch(err){msg.textContent=err.message;msg.style.color='var(--red)';}});
 
-        function startClock() {
-            setInterval(() => {
-                dom.clock.innerText = new Date().toLocaleTimeString();
-            }, 1000);
-        }
+    function ensureAudioContext(){if(!window.AudioContext&&!window.webkitAudioContext)return null;return soundCtx||(soundCtx=new (window.AudioContext||window.webkitAudioContext)());}let soundCtx=null;
+    function playSynth(index){const ctx=ensureAudioContext();if(!ctx)return;ctx.resume?.();const def=padDefs[index];const now=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=def[3]==='bass'||def[3]==='kick'?850:6500;osc.type=(def[3]==='drone'||def[3]==='alarm')?'sawtooth':'sine';let f=def[2];if(def[3]==='sweep')f=220;osc.frequency.setValueAtTime(f,now);if(def[3]==='laser'||def[3]==='sweep'||def[3]==='coin'||def[3]==='bird')osc.frequency.exponentialRampToValueAtTime(Math.max(35,f*.32),now+.35);if(def[3]==='alarm'){osc.frequency.setValueAtTime(260,now);osc.frequency.setValueAtTime(430,now+.22);osc.frequency.setValueAtTime(260,now+.44);}gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.24,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+(def[3]==='drone'?1.5:.65));osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+(def[3]==='drone'?1.55:.7));window.setVizEnergy?.(.8);}
+    function renderPads(){const container=$('soundPads');container.innerHTML='';padDefs.forEach((pad,i)=>{const custom=state.pads.find(p=>p.index===i);const button=document.createElement('button');button.className='pad';button.innerHTML=`<span>${pad[1]}</span><strong>${escapeHTML(pad[0])}</strong><small>${custom?'Custom sample loaded':'Synth pad'} · ${String(i+1).padStart(2,'0')}</small>`;button.addEventListener('click',()=>{const customPad=state.pads.find(p=>p.index===i);if(customPad?.blob){const url=URL.createObjectURL(customPad.blob);const audio=new Audio(url);audio.volume=Number($('volumeSlider').value);audio.play().catch(()=>{});audio.onended=()=>URL.revokeObjectURL(url);}else playSynth(i);});container.appendChild(button);});$('customPad').innerHTML=padDefs.map((p,i)=>`<option value="${i}">${i+1}. ${escapeHTML(p[0])}</option>`).join('');}
+    $('padFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const index=Number($('customPad').value);const record={index,name:file.name,blob:file};const old=state.pads.findIndex(p=>p.index===index);if(old>=0)state.pads.splice(old,1);state.pads.push(record);try{await dbRequest('pads','readwrite',s=>s.put(record));$('audioStatus').textContent=`Custom sample added to ${padDefs[index][0]}`;}catch(err){$('audioStatus').textContent='Could not store custom pad sample';}renderPads();e.target.value='';});
 
-        // --- API & Data Logic ---
-        async function loadCountries() {
-            try {
-                const res = await fetch('https://de1.api.radio-browser.info/json/countries');
-                countries = await res.json();
-                countries.sort((a, b) => b.stationcount - a.stationcount);
-                const topCountries = countries.slice(0, 50);
-                
-                dom.countrySelect.innerHTML = topCountries.map(c => 
-                    `<option value="${c.iso_3166_1}" ${c.iso_3166_1 === 'US' ? 'selected' : ''}>${c.name}</option>`
-                ).join('');
-            } catch (e) { console.error("Countries failed", e); }
-        }
-
-        async function loadStations(countryCode) {
-            dom.contentGrid.innerHTML = `
-                <div class="col-span-full h-64 flex flex-col items-center justify-center gap-3 opacity-30 italic">
-                    <i data-lucide="refresh-cw" class="animate-spin w-8 h-8"></i>
-                    <p class="font-brand uppercase tracking-widest text-xs">Scouring the desert signals...</p>
-                </div>
-            `;
-            lucide.createIcons();
-            
-            try {
-                const res = await fetch(`https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/${countryCode}?limit=24&order=clickcount&reverse=true`);
-                stations = await res.json();
-                render();
-            } catch (e) { console.error("Stations failed", e); }
-        }
-
-        async function getGeminiMetadata(filename) {
-            if (!apiKey) return { artist: "Desert Unknown", album: "Desert Session" };
-            
-            try {
-                const prompt = `Identify the likely artist and album name for the audio file named "${filename}". Return only valid JSON with keys "artist" and "album".`;
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }],
-                        generationConfig: { responseMimeType: "application/json" }
-                    })
-                });
-                const data = await response.json();
-                return JSON.parse(data.candidates[0].content.parts[0].text);
-            } catch (err) {
-                return { artist: "Local Track", album: "Unknown" };
-            }
-        }
-
-        // --- Rendering ---
-        function render() {
-            dom.contentGrid.innerHTML = '';
-            
-            if (activeTab === 'radio') {
-                const filtered = stations.filter(s => s.name.toLowerCase().includes(searchQuery.toLowerCase()));
-                filtered.forEach(station => {
-                    const isActive = currentTrack?.stationuuid === station.stationuuid;
-                    const card = document.createElement('button');
-                    card.className = `flex items-center gap-4 p-4 rounded-2xl border text-left transition-all ${isActive ? 'bg-red-600/10 border-red-500/50' : 'bg-white/5 border-white/5 hover:bg-white/10'}`;
-                    card.onclick = () => playMedia(station, 'radio');
-                    card.innerHTML = `
-                        <div class="w-12 h-12 bg-slate-800 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center">
-                            ${station.favicon ? `<img src="${station.favicon}" class="w-full h-full object-cover">` : `<i data-lucide="radio-tower" class="w-5 h-5"></i>`}
-                        </div>
-                        <div class="min-w-0">
-                            <h4 class="text-sm font-bold truncate font-brand">${station.name}</h4>
-                            <p class="text-[10px] uppercase opacity-50 tracking-wider truncate font-brand">${station.tags || station.country}</p>
-                        </div>
-                    `;
-                    dom.contentGrid.appendChild(card);
-                });
-            } else {
-                // Local Tab
-                const uploadCard = document.createElement('label');
-                uploadCard.className = "p-4 h-full rounded-2xl border border-dashed border-white/10 bg-white/5 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-red-500 transition-all font-brand group";
-                uploadCard.innerHTML = `
-                    <input type="file" multiple id="fileUpload" class="hidden">
-                    <i data-lucide="disc" class="text-slate-500 group-hover:text-red-500 transition-colors w-6 h-6"></i>
-                    <span class="text-[10px] uppercase font-bold text-slate-500 group-hover:text-white">Add Local Files</span>
-                `;
-                dom.contentGrid.appendChild(uploadCard);
-                
-                uploadCard.querySelector('#fileUpload').onchange = handleFileUpload;
-
-                localTracks.forEach(track => {
-                    const isActive = currentTrack?.id === track.id;
-                    const card = document.createElement('button');
-                    card.className = `flex items-center gap-4 p-4 rounded-2xl border text-left transition-all ${isActive ? 'bg-red-600/10 border-red-500/50' : 'bg-white/5 border-white/5 hover:bg-white/10'}`;
-                    card.onclick = () => playMedia(track, 'local');
-                    card.innerHTML = `
-                        <div class="w-12 h-12 bg-red-600/20 text-red-500 rounded-xl flex items-center justify-center">
-                            <i data-lucide="music" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h4 class="text-sm font-bold truncate font-brand">${track.name}</h4>
-                            <p class="text-[10px] uppercase opacity-50 tracking-wider truncate font-brand">${track.artist}</p>
-                        </div>
-                    `;
-                    dom.contentGrid.appendChild(card);
-                });
-            }
-            lucide.createIcons();
-        }
-
-        // --- Audio Logic ---
-        function playMedia(item, type) {
-            dom.errorMessage.classList.add('hidden');
-            audio.pause();
-            audio.src = type === 'radio' ? item.url_resolved : item.url;
-            audio.load();
-            
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    isPlaying = true;
-                    currentTrack = { ...item, type };
-                    updatePlayerUI();
-                    render();
-                }).catch(err => {
-                    console.error("Playback failed", err);
-                    dom.errorMessage.classList.remove('hidden');
-                    isPlaying = false;
-                    updatePlayerUI();
-                });
-            }
-        }
-
-        function togglePlay() {
-            if (!audio.src) return;
-            if (isPlaying) {
-                audio.pause();
-                isPlaying = false;
-            } else {
-                audio.play();
-                isPlaying = true;
-            }
-            updatePlayerUI();
-        }
-
-        function updatePlayerUI() {
-            // Update Play Icon
-            dom.playIcon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
-            dom.playIcon.classList.toggle('ml-1', !isPlaying);
-            
-            // Disk Animation
-            if (isPlaying) dom.trackDisk.classList.add('animate-spin-slow');
-            else dom.trackDisk.classList.remove('animate-spin-slow');
-            
-            if (currentTrack) {
-                dom.trackTitle.innerText = currentTrack.name || currentTrack.tags;
-                dom.trackArtist.innerText = currentTrack.artist || currentTrack.country || "Frequency Stream";
-                
-                if (currentTrack.favicon) {
-                    dom.trackDisk.innerHTML = `<img src="${currentTrack.favicon}" class="w-full h-full object-cover">`;
-                } else {
-                    dom.trackDisk.innerHTML = `<i data-lucide="disc" class="text-red-500 w-[20px]"></i>`;
-                }
-            }
-            lucide.createIcons();
-        }
-
-        async function handleFileUpload(e) {
-            const files = Array.from(e.target.files);
-            for (const file of files) {
-                const meta = await getGeminiMetadata(file.name);
-                localTracks.push({
-                    id: Math.random().toString(36),
-                    name: file.name.replace(/\.[^/.]+$/, ""),
-                    artist: meta.artist,
-                    url: URL.createObjectURL(file),
-                    type: 'local'
-                });
-            }
-            render();
-        }
-
-        // --- Event Listeners ---
-        function setupListeners() {
-            dom.themeToggle.onclick = () => {
-                isDarkMode = !isDarkMode;
-                document.body.className = isDarkMode ? 'dark-mode transition-theme overflow-x-hidden' : 'light-mode transition-theme overflow-x-hidden';
-                dom.mainHeader.className = `fixed top-0 left-0 right-0 z-[2000] border-b backdrop-blur-xl py-3 px-6 flex justify-between items-center transition-all ${isDarkMode ? 'bg-[#050507]/80 border-white/10' : 'bg-white/80 border-black/10'}`;
-                dom.themeToggle.innerHTML = isDarkMode ? `<i data-lucide="sun" class="w-[18px]"></i>` : `<i data-lucide="moon" class="w-[18px]"></i>`;
-                lucide.createIcons();
-            };
-
-            dom.tabRadio.onclick = () => {
-                activeTab = 'radio';
-                dom.tabRadio.className = "w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-red-600 text-white";
-                dom.tabPlayer.className = "w-12 h-12 rounded-2xl flex items-center justify-center transition-all hover:bg-white/5 text-slate-400";
-                dom.countryContainer.classList.remove('hidden');
-                render();
-            };
-
-            dom.tabPlayer.onclick = () => {
-                activeTab = 'player';
-                dom.tabPlayer.className = "w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-red-600 text-white";
-                dom.tabRadio.className = "w-12 h-12 rounded-2xl flex items-center justify-center transition-all hover:bg-white/5 text-slate-400";
-                dom.countryContainer.classList.add('hidden');
-                render();
-            };
-
-            dom.searchInput.oninput = (e) => {
-                searchQuery = e.target.value;
-                render();
-            };
-
-            dom.countrySelect.onchange = (e) => {
-                selectedCountry = e.target.value;
-                loadStations(selectedCountry);
-            };
-
-            dom.playBtn.onclick = togglePlay;
-            
-            dom.volumeSlider.oninput = (e) => {
-                audio.volume = e.target.value;
-            };
-
-            dom.refreshStats.onclick = () => {
-                dom.refreshStats.classList.add('animate-spin');
-                setTimeout(() => dom.refreshStats.classList.remove('animate-spin'), 1000);
-            };
-
-            audio.onerror = () => {
-                dom.errorMessage.classList.remove('hidden');
-                isPlaying = false;
-                updatePlayerUI();
-            };
-        }
-
-        window.onload = init;
-    </script>
+    // Lightweight 3D ambience is provided by Three.js; if the CDN is unavailable, the rest of the player remains fully usable.
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)window.setVizEnergy?.(.04);});
+    try{state.favorites=new Set(JSON.parse(localStorage.getItem('desert-audio-favorites')||'[]'));}catch(_){}
+    initDB().then(()=>{renderLibrary();renderPads();});
+    window.setInterval(()=>{if(state.playing)window.setVizEnergy?.(.28+Math.random()*.55);else window.setVizEnergy?.(.03);},240);
+    // Update local frequency analyser for browser-local files only. External streams stay on native media playback to avoid CORS-induced silence.
+    let soundCtxForVisualizer=null, localAnalyser=null, localSource=null, localBass=null;
+    localAudio.addEventListener('play',()=>{try{if(!soundCtxForVisualizer&&window.AudioContext){soundCtxForVisualizer=new AudioContext();localAnalyser=soundCtxForVisualizer.createAnalyser();localAnalyser.fftSize=64;localBass=soundCtxForVisualizer.createBiquadFilter();localBass.type='lowshelf';localBass.frequency.value=120;localBass.gain.value=state.bass?8:0;localSource=soundCtxForVisualizer.createMediaElementSource(localAudio);localSource.connect(localBass);localBass.connect(localAnalyser);localAnalyser.connect(soundCtxForVisualizer.destination);}if(localBass)localBass.gain.setTargetAtTime(state.bass?8:0,soundCtxForVisualizer.currentTime,.04);soundCtxForVisualizer?.resume();}catch(err){console.warn('Local visualizer / EQ unavailable',err);}});
+    window.setInterval(()=>{if(localAnalyser&&state.activeAudio===localAudio&&state.playing){const data=new Uint8Array(localAnalyser.frequencyBinCount);localAnalyser.getByteFrequencyData(data);const avg=data.reduce((a,b)=>a+b,0)/data.length/255;window.setVizEnergy?.(avg);}},100);
+  })();
+  </script>
+  <script type="module">
+    const canvas=document.getElementById('vizCanvas');
+    try{
+      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');
+      const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1628,8,22);
+      const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,3.8,11);camera.lookAt(0,0,0);
+      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      const group=new THREE.Group();scene.add(group);const bars=[];const count=42;
+      for(let i=0;i<count;i++){const geometry=new THREE.BoxGeometry(.115,.2,.115);const material=new THREE.MeshStandardMaterial({color:i%3===0?0x22d3ee:(i%3===1?0x3b82f6:0x8b5cf6),metalness:.28,roughness:.36,emissive:i%3===0?0x073344:0x101c3b});const mesh=new THREE.Mesh(geometry,material);const angle=(i/count)*Math.PI*2;const r=3.15;mesh.position.set(Math.cos(angle)*r,0,Math.sin(angle)*r*.58);mesh.rotation.y=-angle;group.add(mesh);bars.push({mesh,phase:Math.random()*Math.PI*2,index:i});}
+      const ambient=new THREE.AmbientLight(0x8db8ff,1.25);scene.add(ambient);const light=new THREE.PointLight(0x22d3ee,24,18);light.position.set(0,4,4);scene.add(light);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.015,8,100),new THREE.MeshBasicMaterial({color:0x3168af,transparent:true,opacity:.55}));ring.rotation.x=-.15;group.add(ring);
+      let energy=.04,targetEnergy=.04;window.setVizEnergy=(value)=>{targetEnergy=Math.max(0,Math.min(1,Number(value)||0));};
+      function resize(){const box=canvas.getBoundingClientRect();const w=Math.max(1,box.width),h=Math.max(1,box.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(canvas);resize();
+      const clock=new THREE.Clock();function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime();energy+=(targetEnergy-energy)*.12;group.rotation.y=t*.085;bars.forEach(({mesh,phase,index})=>{const wave=.18+Math.abs(Math.sin(t*1.7+phase))*energy*2.35;mesh.scale.y=wave;mesh.position.y=wave*.48-.2;mesh.material.emissiveIntensity=.25+energy*.9;});ring.rotation.z=t*.035;renderer.render(scene,camera);}tick();
+    }catch(error){console.warn('Three.js could not load; rendering a CSS fallback visual.',error);canvas.parentElement.classList.add('viz-fallback');const ctx=canvas.getContext('2d');let e=.1;window.setVizEnergy=(v)=>{e=Math.max(.02,Math.min(1,Number(v)||0));};function draw(){const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*dpr));canvas.height=Math.max(1,Math.floor(r.height*dpr));ctx.clearRect(0,0,canvas.width,canvas.height);const w=canvas.width,h=canvas.height;for(let i=0;i<36;i++){const x=w*(.12+i*.022);const height=h*(.1+Math.abs(Math.sin(performance.now()/700+i*.55))*.3*e+e*.25);ctx.fillStyle=i%2?'#3b82f6':'#22d3ee';ctx.globalAlpha=.6;ctx.fillRect(x,h*.64-height,w*.008,height);}ctx.globalAlpha=1;requestAnimationFrame(draw);}draw();}
+  </script>
 </body>
 </html>

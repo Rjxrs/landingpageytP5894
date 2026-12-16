@@ -1,207 +1,162 @@
-<!DOCTYPE html>
-<html lang="en" class=""> <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ Face Swap Studio ✨</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script
-        type="module"
-        src="https://gradio.s3-us-west-2.amazonaws.com/4.29.0/gradio.js"
-    ></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script>
-        // Tailwind config using solid theme colors (same as previous)
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'], },
-                    colors: {
-                        'primary-light': '#3b82f6', 'primary-dark': '#60a5fa',
-                        'bkg-light': '#ffffff', 'bkg-dark': '#000000',
-                        'panel-light': '#f8fafc', 'panel-dark': '#1e293b',
-                        'text-main-light': '#1f2937', 'text-main-dark': '#f1f5f9',
-                        'text-secondary-light': '#4b5563', 'text-secondary-dark': '#94a3b8',
-                        'border-light': '#e2e8f0', 'border-dark': '#334155',
-                        'glow-light': 'rgba(59, 130, 246, 0.5)', 'glow-dark': 'rgba(96, 165, 250, 0.5)',
-                        'topbar-bg-light': 'rgba(255, 255, 255, 0.9)',
-                        'topbar-bg-dark': 'rgba(30, 41, 59, 0.9)',
-                        'topbar-border-light': '#e2e8f0',
-                        'topbar-border-dark': '#334155',
-                        'icon-btn-light': '#e2e8f0',
-                        'icon-btn-dark': '#334155',
-                        'icon-btn-hover-light': '#cbd5e1',
-                        'icon-btn-hover-dark': '#475569',
-                        'icon-color-light': '#4b5563',
-                        'icon-color-dark': '#94a3b8',
-                        'icon-hover-light': '#1e293b',
-                        'icon-hover-dark': '#e2e8f0',
-                    },
-                    boxShadow: { /* ... same shadows ... */
-                        'soft-light': '0 4px 10px -1px rgba(0, 0, 0, 0.07), 0 2px 6px -2px rgba(0, 0, 0, 0.06)',
-                        'soft-dark': '0 4px 10px -1px rgba(0, 0, 0, 0.3), 0 2px 6px -2px rgba(0, 0, 0, 0.25)',
-                        'interactive-light': '0 0 0 3px rgba(59, 130, 246, 0.2)', 'interactive-dark': '0 0 0 3px rgba(96, 165, 250, 0.3)',
-                        'glow-primary-light': '0 0 15px theme(colors.glow-light)', 'glow-primary-dark': '0 0 15px theme(colors.glow-dark)',
-                    },
-                    keyframes: { /* ... same keyframes ... */
-                        spin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
-                    },
-                    animation: { /* ... same animations ... */
-                       spin: 'spin 0.8s linear infinite',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Base styles */
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            background-color: theme('colors.bkg-light');
-            padding-top: 60px; /* Add padding to prevent content overlap with fixed top bar */
-        }
-        .dark body {
-            background-color: theme('colors.bkg-dark');
-        }
-        * { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.2s ease; }
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16"><meta name="description" content="FaceSwap Studio v2 with a consent-first Hugging Face model embed and an AI image toolbox.">
+  <title>FaceSwap Studio v2 | Heat In The Desert Guy</title><link rel="icon" href="data:image/webp;base64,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" type="image/webp">
+<style data-suite-shared>
+:root{color-scheme:dark;--bg:#080d16;--bg2:#0c1421;--panel:#111b2b;--panel2:#152235;--line:#26364b;--text:#eef3fb;--muted:#91a0b5;--blue:#3b82f6;--cyan:#22d3ee;--purple:#8b5cf6;--green:#32c58a;--red:#f16c75;--shadow:0 18px 55px rgba(0,0,0,.24);--radius:22px;--radius-sm:14px;--max:1320px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.075),transparent 30%),radial-gradient(ellipse at 90% 4%,rgba(59,130,246,.13),transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 78%)}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.suite-header{height:74px;position:fixed;z-index:1000;inset:0 0 auto;background:rgba(8,13,22,.86);backdrop-filter:blur(20px);border-bottom:1px solid rgba(148,163,184,.16)}.suite-header-inner{max-width:var(--max);height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}.brand-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(59,130,246,.08)}.brand-copy{display:grid;line-height:1.16;min-width:0}.brand-copy strong{font-size:12px;letter-spacing:.04em;white-space:nowrap}.brand-copy small{color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-top:5px}.suite-nav{display:flex;align-items:center;gap:7px}.suite-nav a,.icon-btn,.clock-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:#bac7d8;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;transition:.18s ease}.suite-nav a:hover,.suite-nav a[aria-current=page],.icon-btn:hover{color:#fff;border-color:rgba(59,130,246,.56);background:rgba(59,130,246,.13);transform:translateY(-1px)}.clock-chip{color:#d8e2ef;font-variant-numeric:tabular-nums}.clock-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.icon-btn{width:40px;padding:0;font-size:15px}.mobile-menu{display:none}.page{max-width:var(--max);margin:0 auto;padding:108px 24px 120px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#76c7ff;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(34px,5vw,58px);margin:13px 0 15px}h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px}h3{font-size:19px;margin:0 0 8px}.lede{max-width:760px;color:var(--muted);font-size:15px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}.page-head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.panel{background:linear-gradient(145deg,rgba(21,34,53,.9),rgba(14,22,35,.94));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-pad{padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-title{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#b9c9dd}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text);text-decoration:none;font-size:12px;font-weight:800;transition:.18s ease}.btn:hover{border-color:rgba(59,130,246,.65);background:rgba(59,130,246,.14);transform:translateY(-1px)}.btn-primary{background:linear-gradient(135deg,#3478ef,#2458ce);border-color:#367ef8;color:white;box-shadow:0 10px 24px rgba(37,99,235,.22)}.btn-primary:hover{background:linear-gradient(135deg,#4a8dff,#2c68e9)}.btn-quiet{background:transparent}.btn-danger{border-color:rgba(241,108,117,.3);color:#ff9da4}.field,.select{width:100%;min-height:44px;background:#0b1421;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:0 13px;outline:none}.field:focus,.select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}.label{display:block;color:#aab8ca;font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:8px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:6px 10px;border-radius:999px;color:#bac7d8;font-size:10px;font-weight:800}.status{display:inline-flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}.grid{display:grid;gap:16px}.two-col{grid-template-columns: minmax(0,1.4fr) minmax(300px,.8fr)}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}.notice{border:1px solid rgba(34,211,238,.2);border-radius:14px;padding:13px 15px;background:rgba(34,211,238,.055);color:#b4cfdf;font-size:11px}.notice.warning{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.06);color:#f3d9a8}.notice.danger{border-color:rgba(241,108,117,.25);background:rgba(241,108,117,.06);color:#f2b5ba}.divider{height:1px;background:var(--line);margin:16px 0}.empty{border:1px dashed #34465d;border-radius:16px;padding:32px;text-align:center;color:var(--muted);background:rgba(255,255,255,.018)}.footer{max-width:var(--max);margin:0 auto;padding:20px 24px 28px;border-top:1px solid rgba(148,163,184,.12);display:flex;justify-content:space-between;gap:12px;color:#718096;font-size:10px}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* light palette persists across suite pages */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--bg2:#edf2f8;--panel:#fff;--panel2:#f8fbff;--line:#dce4ef;--text:#152033;--muted:#64748b;--shadow:0 14px 40px rgba(15,23,42,.08)}html[data-theme="light"] body{background:radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.1),transparent 30%),#f4f7fb;color:var(--text)}html[data-theme="light"] .suite-header{background:rgba(248,250,253,.9)}html[data-theme="light"] .suite-nav a,html[data-theme="light"] .icon-btn,html[data-theme="light"] .clock-chip,html[data-theme="light"] .btn{color:#334155;background:rgba(255,255,255,.8)}html[data-theme="light"] .panel{background:linear-gradient(145deg,#fff,#f8fbff)}html[data-theme="light"] .field,html[data-theme="light"] .select{background:#fff;color:#152033}html[data-theme="light"] .section-title,html[data-theme="light"] .label{color:#475569}html[data-theme="light"] .notice{color:#155e75}html[data-theme="light"] .notice.warning{color:#854d0e}html[data-theme="light"] .notice.danger{color:#9f1239}
+@media(max-width:900px){.suite-header-inner{padding:0 16px}.suite-nav a{padding:0 10px}.two-col{grid-template-columns:1fr}.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:100px 16px 96px}.page-head{align-items:flex-start;flex-direction:column}.page-head-actions{width:100%}}
+@media(max-width:620px){.suite-header{height:66px}.brand-avatar{width:36px;height:36px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.suite-header-inner{gap:8px}.clock-chip{min-height:36px;padding:0 9px;font-size:10px}.suite-nav{gap:5px}.suite-nav a{width:36px;height:36px;min-height:36px;padding:0;font-size:0}.suite-nav a .nav-icon{font-size:14px}.suite-nav a .nav-label{display:none}.suite-nav a[aria-current=page]{box-shadow:inset 0 0 0 1px rgba(59,130,246,.22)}.theme-btn{width:36px;height:36px;min-height:36px}.page{padding:88px 13px 90px}.panel-pad{padding:16px}.three-col{grid-template-columns:1fr}.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding:17px 14px;flex-direction:column}.page-head-actions .btn{flex:1}.lede{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-        /* Panel Styling */
-        .main-panel {
-            background-color: theme('colors.panel-light');
-            border: 1px solid theme('colors.border-light');
-        }
-        .dark .main-panel {
-            background-color: theme('colors.panel-dark');
-            border: 1px solid theme('colors.border-dark');
-        }
 
-        /* Theme Toggle Icons (controlled by JS) */
-        #theme-toggle-light-icon, #theme-toggle-dark-icon { display: none; }
+/* Unified creator-suite navigation: same boxed controls on every tool page. */
+.suite-nav a,.suite-nav .clock-chip,.suite-nav .icon-btn{border-radius:12px!important;}
+.suite-nav .clock-chip{min-width:126px;}
+.suite-nav .clock-label{font-size:9px;letter-spacing:.08em;color:var(--muted);font-weight:800;}
+.suite-nav .tool-divider{display:block;width:1px;height:26px;margin:0 2px;background:var(--line);}
+.suite-nav a[aria-current="page"]{border-color:rgba(34,211,238,.5);background:rgba(37,99,235,.14);color:var(--text);}
+@media(max-width:980px){.suite-nav{gap:6px}.suite-nav a{width:40px;height:40px;min-height:40px;padding:0!important;justify-content:center}.suite-nav .nav-label{display:none}.suite-nav .nav-icon{font-size:15px}.suite-nav .clock-chip{min-width:126px}}
+@media(max-width:720px){.suite-nav .clock-label{display:none}.suite-nav .clock-chip{min-width:92px;width:auto;height:40px;min-height:40px;padding:0 9px!important;gap:7px}.suite-nav .clock-chip time{font-size:10px}}
+@media(max-width:420px){.suite-header{height:auto!important}.suite-header-inner{height:auto!important;min-height:66px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}.suite-nav{width:100%;justify-content:space-between}.page{padding-top:132px!important}}
 
-        /* Gradio component container styling */
-        .gradio-container {
-             width: 100%;
-             min-height: 600px;
-             border: 1px solid theme('colors.border-light');
-             border-radius: 0.75rem; /* rounded-xl */
-             overflow: hidden; /* Ensure content respects border radius */
-        }
-         .dark .gradio-container {
-             border: 1px solid theme('colors.border-dark');
-         }
-        gradio-app {
-            display: block; width: 100%; height: 100%; min-height: 600px;
-        }
-
-        /* Custom styles for top bar icon buttons if needed */
-        .top-bar-icon-btn {
-             /* Tailwind classes handle most styling now */
-        }
-
-    </style>
+</style>
+  <style>
+    .face-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:18px;align-items:start}.model-frame-wrap{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#0b1421;min-height:640px}.model-frame{display:block;width:100%;height:640px;border:0;background:#0b1421}.model-placeholder{min-height:640px;display:grid;place-items:center;text-align:center;padding:30px}.model-controls{display:grid;gap:13px}.model-card{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:15px}.model-card strong{display:block;font-size:12px}.model-card p{color:var(--muted);font-size:10px;margin:6px 0 11px}.provider-chip{display:inline-flex;font-size:9px;color:#8bc9ff;border:1px solid rgba(59,130,246,.25);background:rgba(59,130,246,.07);border-radius:999px;padding:5px 8px;margin-bottom:8px}.consent-row{display:flex;align-items:flex-start;gap:10px;font-size:11px;color:#bdc9d8;line-height:1.55}.consent-row input{margin-top:3px;accent-color:var(--blue)}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-card{padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;min-height:175px}.tool-card .tool-icon{font-size:23px}.tool-card strong{font-size:12px;margin:8px 0 5px}.tool-card p{font-size:10px;color:var(--muted);flex:1;margin:0 0 12px}.privacy-list{display:grid;gap:11px}.privacy-item{display:flex;gap:11px;font-size:11px;color:var(--muted)}.privacy-item b{color:var(--text);display:block;font-size:11px}.privacy-icon{width:30px;height:30px;border-radius:10px;background:rgba(34,211,238,.08);display:grid;place-items:center;flex:none;color:var(--cyan)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.face-tab{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--muted);padding:10px 14px;font-size:11px;font-weight:800}.face-tab.active{background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.6);color:#fff}.iframe-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.security-note{border-left:3px solid #e8a74a;padding:10px 13px;background:rgba(245,158,11,.06);font-size:10px;color:#f0d7a4;border-radius:0 10px 10px 0}.model-status{font-size:10px;color:var(--muted);min-height:17px}
+    @media(max-width:980px){.face-layout{grid-template-columns:1fr}.model-frame-wrap,.model-frame,.model-placeholder{min-height:560px;height:560px}}
+    @media(max-width:600px){.tool-grid{grid-template-columns:1fr}.model-frame-wrap,.model-frame,.model-placeholder{min-height:520px;height:520px}}
+  </style>
 </head>
-<body class="text-text-main-light dark:text-text-main-dark min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 pt-[76px]"> <div class="top-bar fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center justify-between px-4 sm:px-6 shadow-md bg-topbar-bg-light dark:bg-topbar-bg-dark border-b border-topbar-border-light dark:border-topbar-border-dark backdrop-blur-sm">
-        <div id="time-date-display" class="text-xs sm:text-sm text-text-secondary-light dark:text-text-secondary-dark whitespace-nowrap">Loading...</div>
+<body>
+  <header class="suite-header"><div class="suite-header-inner">
+    <a class="brand" href="index.html"><img class="brand-avatar" src="data:image/webp;base64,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" alt="Heat In The Desert Guy avatar"><span class="brand-copy"><strong>HEAT_IN_THE_DESERT_GUY</strong><small>Creator Hub · AI Studio</small></span></a>
+    <nav class="suite-nav" data-suite-nav aria-label="Creator tools">
+      <span class="clock-chip" title="Your local time"><i class="dot"></i><span class="clock-label">LOCAL TIME</span><time data-live-clock>--:--:--</time></span>
+      <a href="pulsepath/index.html" title="PulsePath"><span class="nav-icon">✣</span><span class="nav-label">PulsePath</span></a>
+      <a href="mp3%20player.html" title="Music"><span class="nav-icon">♫</span><span class="nav-label">Music</span></a>
+      <a href="XboxGREPfdowngrader.html" title="Xbox"><span class="nav-icon">⊗</span><span class="nav-label">Xbox</span></a>
+      <a href="faceswapv1.html" title="AI Swap"><span class="nav-icon">✧</span><span class="nav-label">AI Swap</span></a>
+      <span class="tool-divider" aria-hidden="true"></span>
+      <button class="icon-btn theme-btn" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">☼</button>
+    </nav>
+  </div></header>
+  <main class="page">
+    <section class="page-head"><div><span class="eyebrow">Creator tools · 03 / AI image workspace</span><h1>FaceSwap Studio<span style="color:var(--cyan)"> v2.</span></h1><p class="lede">A cleaner workspace for consent-based face swaps, portrait restoration and image editing. AI inference is provided by external Hugging Face Spaces; your images are not processed by this static page.</p></div><div class="page-head-actions"><span class="chip">HUGGING FACE EMBED</span><span class="chip">CONSENT-FIRST</span></div></section>
+    <div class="notice warning" style="margin-bottom:18px"><b>Privacy first:</b> the embedded model is operated by a third party. Images uploaded inside its frame are sent to that provider. We cannot verify its retention, logging or training practices. Do not upload sensitive images.</div>
 
-        <div class="top-bar-controls flex items-center space-x-2 sm:space-x-3">
-             <a href="https://heatinthedesertguy.netlify.app/" target="_blank" rel="noopener noreferrer" title="Homepage"
-                class="top-bar-icon-btn flex items-center justify-center w-8 h-8 rounded-full bg-icon-btn-light dark:bg-icon-btn-dark text-icon-color-light dark:text-icon-color-dark hover:bg-icon-btn-hover-light dark:hover:bg-icon-btn-hover-dark hover:text-icon-hover-light dark:hover:text-icon-hover-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark">
-                 <i class="fas fa-home text-sm"></i> </a>
+    <div class="tabs" role="tablist" aria-label="FaceSwap Studio sections">
+      <button class="face-tab active" data-face-tab="swap" role="tab" aria-selected="true">✧ Face swap workspace</button>
+      <button class="face-tab" data-face-tab="tools" role="tab" aria-selected="false">▦ AI image toolbox</button>
+      <button class="face-tab" data-face-tab="privacy" role="tab" aria-selected="false">◈ Safety & privacy</button>
+    </div>
 
-            <a href="https://heatinthedesertguy.netlify.app/mp3%20player.html" target="_blank" rel="noopener noreferrer" title="MP3 Player"
-               class="top-bar-icon-btn flex items-center justify-center w-8 h-8 rounded-full bg-icon-btn-light dark:bg-icon-btn-dark text-icon-color-light dark:text-icon-color-dark hover:bg-icon-btn-hover-light dark:hover:bg-icon-btn-hover-dark hover:text-icon-hover-light dark:hover:text-icon-hover-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark">
-                <i class="fas fa-headphones text-sm"></i>
-            </a>
+    <section id="face-swap-tab" data-face-panel="swap">
+      <div class="face-layout">
+        <section class="panel panel-pad">
+          <div class="iframe-topline"><div><div class="section-title">External face-swap model</div><div class="tiny" style="margin-top:5px">Loads only after you confirm the data-sharing notice.</div></div><span class="chip">THIRD-PARTY PROCESSING</span></div>
+          <div class="model-controls" style="margin-bottom:15px">
+            <div class="split-fields"><div><label class="label" for="providerSelect">Provider</label><select class="select" id="providerSelect"><option value="original">Original Face Swap Space</option><option value="custom">Custom Hugging Face Space</option></select></div><div><label class="label" for="customSpace">Space URL (.hf.space)</label><input id="customSpace" class="field" type="url" placeholder="https://owner-space.hf.space" disabled></div></div>
+            <label class="consent-row"><input type="checkbox" id="consentCheck"><span>I will only use images I own or have explicit permission to edit. I will not create non-consensual intimate imagery, impersonation, fraud or deceptive content, and I will disclose synthetic edits where appropriate.</span></label>
+            <div class="security-note">Before loading: the model provider may receive files you upload inside the embed. Review its terms and privacy details yourself. The site owner does not control that external service.</div>
+            <div class="iframe-topline"><button class="btn btn-primary" id="loadModelBtn">Load model after consent</button><a id="openModelLink" class="tiny" href="https://felixrosberg-face-swap.hf.space" target="_blank" rel="noopener">Open model in new tab ↗</a></div>
+            <div id="modelStatus" class="model-status" role="status">Model is not loaded. Confirm the notice to continue.</div>
+          </div>
+          <div id="modelMount" class="model-frame-wrap"><div class="model-placeholder"><div><div style="font-size:36px;margin-bottom:10px">🔒</div><h3>External model is paused</h3><p class="tiny" style="max-width:380px;margin:0 auto">Confirm the responsible-use and data-sharing notice, then load the Face Swap Space. The model runs on Hugging Face, not on this page.</p></div></div></div>
+        </section>
+        <aside class="panel panel-pad">
+          <div class="section-title">Recommended workflow</div>
+          <div class="privacy-list" style="margin-top:17px">
+            <div class="privacy-item"><span class="privacy-icon">1</span><div><b>Use consenting subjects</b>Only work with your own images or people who gave permission for this specific edit.</div></div>
+            <div class="privacy-item"><span class="privacy-icon">2</span><div><b>Check the provider</b>Review the Space owner, model license, privacy notice and limits before uploading.</div></div>
+            <div class="privacy-item"><span class="privacy-icon">3</span><div><b>Keep a clear original</b>Save the source separately and label exported work as AI-edited when it could be mistaken for real.</div></div>
+            <div class="privacy-item"><span class="privacy-icon">4</span><div><b>Review the output</b>Check identity, artifacts, lighting and context before sharing or publishing.</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-title">More AI tools</div>
+          <p class="tiny" style="margin:7px 0 12px">Use curated external demos for related image tasks. Each provider has its own data handling and license.</p>
+          <a class="btn" style="width:100%;margin-bottom:8px" href="https://huggingface.co/spaces/not-lain/BackgroundRemoval" target="_blank" rel="noopener">Background removal ↗</a>
+          <a class="btn" style="width:100%;margin-bottom:8px" href="https://huggingface.co/spaces/sczhou/CodeFormer" target="_blank" rel="noopener">Face restoration · CodeFormer ↗</a>
+          <a class="btn" style="width:100%" href="https://huggingface.co/spaces/zakaria-narjis/Photo-Enhancer" target="_blank" rel="noopener">Photo enhancement ↗</a>
+        </aside>
+      </div>
+    </section>
 
-            <a href="https://heatinthedesertguy.netlify.app/XboxGREPfdowngrader.html" target="_blank" rel="noopener noreferrer" title="Xbox Downgrader"
-               class="top-bar-icon-btn flex items-center justify-center w-8 h-8 rounded-full bg-icon-btn-light dark:bg-icon-btn-dark text-icon-color-light dark:text-icon-color-dark hover:bg-icon-btn-hover-light dark:hover:bg-icon-btn-hover-dark hover:text-icon-hover-light dark:hover:text-icon-hover-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark">
-                <i class="fab fa-xbox text-sm"></i>
-            </a>
-
-            <button id="theme-toggle" aria-label="Toggle dark mode"
-                    class="flex items-center justify-center w-8 h-8 rounded-full bg-icon-btn-light dark:bg-icon-btn-dark text-icon-color-light dark:text-icon-color-dark hover:bg-icon-btn-hover-light dark:hover:bg-icon-btn-hover-dark hover:text-icon-hover-light dark:hover:text-icon-hover-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark">
-                 <svg id="theme-toggle-light-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-            </button>
+    <section id="face-tools-tab" data-face-panel="tools" class="hidden">
+      <div class="panel panel-pad"><div class="panel-head"><div><div class="section-title">AI image toolbox</div><div class="tiny" style="margin-top:5px">Separate model providers, each with its own license and upload policy.</div></div><span class="chip">EXTERNAL DEMOS</span></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-icon">✧</span><strong>FaceFusion · Hyperswap demo</strong><p>Community-hosted Hugging Face Space. Read its usage terms and model licenses before using it; a Space's code license does not automatically cover its model weights.</p><a class="btn" href="https://huggingface.co/spaces/prstyaDev/FaceFusion-Face-Swap-Hyperswap" target="_blank" rel="noopener">View Space ↗</a></article>
+          <article class="tool-card"><span class="tool-icon">◐</span><strong>Background removal</strong><p>Remove image backgrounds through a separate hosted inference demo.</p><a class="btn" href="https://huggingface.co/spaces/not-lain/BackgroundRemoval" target="_blank" rel="noopener">Open tool ↗</a></article>
+          <article class="tool-card"><span class="tool-icon">◎</span><strong>CodeFormer restoration</strong><p>Restore or enhance facial detail in degraded portraits. Review the model card and provider terms.</p><a class="btn" href="https://huggingface.co/spaces/sczhou/CodeFormer" target="_blank" rel="noopener">Open tool ↗</a></article>
+          <article class="tool-card"><span class="tool-icon">✦</span><strong>Photo enhancer</strong><p>Try a hosted photo enhancement workflow for general image cleanup.</p><a class="btn" href="https://huggingface.co/spaces/zakaria-narjis/Photo-Enhancer" target="_blank" rel="noopener">Open tool ↗</a></article>
+          <article class="tool-card"><span class="tool-icon">▧</span><strong>Browse image editing Spaces</strong><p>Explore current Hugging Face image-editing, upscaling and restoration applications.</p><a class="btn" href="https://huggingface.co/spaces?category=image-editing" target="_blank" rel="noopener">Explore Spaces ↗</a></article>
+          <article class="tool-card"><span class="tool-icon">⌘</span><strong>Bring your own Space</strong><p>Load a public or protected Gradio Space by pasting its dedicated .hf.space URL in the Face Swap workspace.</p><button class="btn" id="goCustom">Configure custom model</button></article>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="main-panel p-6 sm:p-10 rounded-2xl shadow-xl w-full max-w-5xl mt-4"> <header class="text-center mb-8 sm:mb-10">
-            <h1 class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 bg-clip-text text-transparent">
-                Face Swap Studio
-            </h1>
-            <p class="mt-2 text-lg text-text-secondary-light dark:text-text-secondary-dark">
-                Using the embedded Face Swap Space below.
-            </p>
-        </header>
+    <section id="face-privacy-tab" data-face-panel="privacy" class="hidden">
+      <div class="panel panel-pad"><div class="section-title">Privacy and model licensing</div><h2 style="margin-top:12px">Open source does not automatically mean safe or unrestricted.</h2><p class="lede">This site is a static front end. It does not host model weights, receive uploaded photos or operate inference. Third-party Spaces have their own operators, infrastructure, logging and model licenses.</p>
+        <div class="three-col" style="margin-top:19px">
+          <div class="source-card"><strong>Upload boundaries</strong><p>Images uploaded in an embedded Space are transmitted to that Space's service. Use non-sensitive, consented images and read the operator's privacy notice.</p></div>
+          <div class="source-card"><strong>Model license boundaries</strong><p>Review both the source-code license and the model-weight license. Some popular face-swap model weights are limited to non-commercial research.</p></div>
+          <div class="source-card"><strong>Responsible use</strong><p>Do not use the tools for harassment, non-consensual intimate imagery, fraud, impersonation or misleading political or public-interest content.</p></div>
+        </div>
+        <div class="notice warning" style="margin-top:18px">InsightFace states that its code is MIT-licensed while training data and model weights have separate non-commercial research restrictions; it specifically advises contacting the project for InSwapper model licensing. Do not assume that downloading an open-source repository grants commercial rights to its pretrained weights.</div>
+        <p class="tiny" style="margin-top:14px">Useful references: <a href="https://huggingface.co/docs/hub/spaces-embed" target="_blank" rel="noopener">Hugging Face embedding documentation ↗</a> · <a href="https://github.com/deepinsight/insightface" target="_blank" rel="noopener">InsightFace license notes ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>© 2026 Heat_In_The_Desert_Guy · FaceSwap Studio v2</span><span>Third-party AI · consent first</span></footer>
+  <script data-suite-shared>
+(() => {
+  const root = document.documentElement;
+  const themeKey = 'desert-suite-theme';
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem(themeKey, theme); } catch (_) {}
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.textContent = theme === 'dark' ? '☼' : '☾';
+    });
+  }
+  let theme = 'dark';
+  try { theme = localStorage.getItem(themeKey) || 'dark'; } catch (_) {}
+  setTheme(theme);
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('[data-theme-toggle]');
+    if (toggle) setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  const clock = document.querySelector('[data-live-clock]');
+  if (clock) {
+    const update = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+    update(); window.setInterval(update, 1000);
+  }
+  const active = document.querySelector('[data-suite-nav]');
+  if (active) {
+    const path = location.pathname.toLowerCase();
+    active.querySelectorAll('a').forEach((link) => {
+      const target = new URL(link.href, location.href).pathname.toLowerCase();
+      if (target === path || (path === '/' && target.endsWith('/index.html'))) link.setAttribute('aria-current', 'page');
+    });
+  }
+})();
 
-        <main>
-            <section class="gradio-container mx-auto">
-                <gradio-app src="https://felixrosberg-face-swap.hf.space"></gradio-app>
-            </section>
-        </main>
-
-        <footer class="text-center mt-10 pt-6 border-t border-border-light dark:border-border-dark">
-            <p class="text-xs text-text-secondary-light dark:text-text-secondary-dark opacity-70">
-                Embedding Hugging Face Space: felixrosberg-face-swap
-            </p>
-        </footer>
-    </div>
-
-    <script>
-        // --- Theme Toggle Logic ---
-        // (Remains the same)
-        const themeToggleButton = document.getElementById('theme-toggle');
-        const lightIcon = document.getElementById('theme-toggle-light-icon');
-        const darkIcon = document.getElementById('theme-toggle-dark-icon');
-        const htmlElement = document.documentElement;
-
-        function applyTheme(theme) {
-            const isDark = theme === 'dark';
-            htmlElement.classList.toggle('dark', isDark);
-            darkIcon.style.display = isDark ? 'block' : 'none';
-            lightIcon.style.display = isDark ? 'none' : 'block';
-            localStorage.setItem('theme', theme);
-        }
-
-        themeToggleButton.addEventListener('click', () => {
-            applyTheme(htmlElement.classList.contains('dark') ? 'light' : 'dark');
-        });
-
-        function initializeTheme() {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-            applyTheme(initialTheme);
-        }
-
-        // --- Live Time and Date Logic (Added) ---
-        const timeDateDisplay = document.getElementById('time-date-display');
-        const updateTimeDate = () => {
-            if (timeDateDisplay) {
-                const now = new Date();
-                // Consistent format example (adjust options as needed)
-                const optionsDate = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
-                const optionsTime = { hour: 'numeric', minute: '2-digit' }; // Removed seconds for less jumpiness
-                const formattedDate = now.toLocaleDateString(undefined, optionsDate);
-                const formattedTime = now.toLocaleTimeString(undefined, optionsTime);
-                timeDateDisplay.textContent = `${formattedDate}, ${formattedTime}`;
-            }
-        };
-
-        // --- Initialize ---
-        window.addEventListener('load', () => {
-            initializeTheme();
-            updateTimeDate(); // Initial call
-            setInterval(updateTimeDate, 1000 * 30); // Update every 30 seconds is enough
-        });
-
-    </script>
-
+</script>
+  <script>
+  (()=>{
+    'use strict';const $=id=>document.getElementById(id);function showTab(name){document.querySelectorAll('[data-face-tab]').forEach(b=>{const on=b.dataset.faceTab===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});document.querySelectorAll('[data-face-panel]').forEach(p=>p.classList.toggle('hidden',p.id!==`face-${name}-tab`));}
+    document.querySelectorAll('[data-face-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.faceTab)));
+    const original='https://felixrosberg-face-swap.hf.space';let loadedUrl=null;
+    function currentUrl(){if($('providerSelect').value==='original')return original;const url=$('customSpace').value.trim();let parsed;try{parsed=new URL(url);}catch(_){throw new Error('Paste a valid Hugging Face Space URL ending in .hf.space.');}if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('.hf.space'))throw new Error('Only HTTPS Hugging Face Space domains ending in .hf.space are supported.');return parsed.origin;}
+    function loadModel(){if(!$('consentCheck').checked){$('modelStatus').textContent='Please confirm the responsible-use and third-party data notice first.';return;}try{const url=currentUrl();const mount=$('modelMount');if(loadedUrl===url&&mount.querySelector('iframe')){$('modelStatus').textContent='This model is already loaded.';return;}mount.innerHTML='';const frame=document.createElement('iframe');frame.className='model-frame';frame.src=url;frame.title='Hugging Face Face Swap model';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='clipboard-read; clipboard-write; fullscreen';frame.allowFullscreen=true;mount.appendChild(frame);loadedUrl=url;$('openModelLink').href=url;$('modelStatus').textContent='Model loaded from an external Hugging Face Space. Upload only images you have permission to process.';}catch(err){$('modelStatus').textContent=err.message;}}
+    $('providerSelect').addEventListener('change',()=>{const custom=$('providerSelect').value==='custom';$('customSpace').disabled=!custom;if(custom){$('customSpace').focus();$('modelStatus').textContent='Paste the dedicated .hf.space URL for your chosen Space.';}else{$('openModelLink').href=original;}});
+    $('loadModelBtn').addEventListener('click',loadModel);$('openModelLink').href=original;
+    $('goCustom').addEventListener('click',()=>{showTab('swap');$('providerSelect').value='custom';$('customSpace').disabled=false;$('customSpace').focus();});
+  })();
+  </script>
 </body>
 </html>

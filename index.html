@@ -115,11 +115,11 @@
     .clock-pill, .tool-link, .theme-toggle {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       min-height: 40px; padding: 0 12px; border: 1px solid var(--line);
-      border-radius: 12px; background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+      border-radius: 12px; background: rgba(255,255,255,.035);
       color: var(--muted-strong); text-decoration: none; font-size: 11px; font-weight: 700;
       white-space: nowrap; transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
     }
-    .clock-pill { color: var(--text); font-variant-numeric: tabular-nums; min-width: 100px; }
+    .clock-pill { color: var(--text); font-variant-numeric: tabular-nums; min-width: 126px; }
     .clock-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(34, 197, 139, .1); }
     .tool-link svg { width: 16px; height: 16px; color: var(--blue); }
     .tool-link:hover, .theme-toggle:hover { transform: translateY(-1px); border-color: rgba(34, 211, 238, .55); color: var(--text); }
@@ -421,16 +421,16 @@
           <span class="clock-text">LOCAL TIME</span>
           <time id="live-clock" datetime="">--:--:--</time>
         </span>
-        <a class="tool-link" href="https://heatinthedesertguy.netlify.app/pulsepathv02c#" title="PulsePath" aria-label="Open PulsePath" target="_blank" rel="noopener noreferrer">
+        <a class="tool-link" href="pulsepath/index.html" title="PulsePath" aria-label="Open PulsePath">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-5.5L12 18l3.1-9 2 3H22"/></svg><span>PulsePath</span>
         </a>
-        <a class="tool-link" href="https://heatinthedesertguy.netlify.app/mp3%20player.html" title="Music player" aria-label="Open music player" target="_blank" rel="noopener noreferrer">
+        <a class="tool-link" href="mp3%20player.html" title="Music player" aria-label="Open music player">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg><span>Music</span>
         </a>
-        <a class="tool-link" href="https://heatinthedesertguy.netlify.app/XboxGREPfdowngrader.html" title="Xbox tool" aria-label="Open Xbox tool" target="_blank" rel="noopener noreferrer">
+        <a class="tool-link" href="XboxGREPfdowngrader.html" title="Xbox tool" aria-label="Open Xbox tool">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 7c3 1 7 6 10 10M17 7c-3 1-7 6-10 10"/></svg><span>Xbox</span>
         </a>
-        <a class="tool-link" href="https://heatinthedesertguy.netlify.app/faceswapv1.html" title="AI face swap" aria-label="Open AI face swap" target="_blank" rel="noopener noreferrer">
+        <a class="tool-link" href="faceswapv1.html" title="AI face swap" aria-label="Open AI face swap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg><span>AI Swap</span>
         </a>
         <span class="tool-divider" aria-hidden="true"></span>
@@ -449,7 +449,7 @@
           <h1 id="page-title">Heat_In_The_<span class="title-accent">Desert_Guy</span></h1>
           <p class="hero-copy">Content, experiments, tools and updates from the frontline of creation. Step into the hub, catch the latest Shorts and follow the journey.</p>
           <div class="hero-actions">
-            <a class="button button-primary button-youtube" href="https://www.youtube.com/@Heat_In_The_Desert_Guy" target="_blank" rel="noopener noreferrer">
+            <a class="button button-primary button-youtube" href="https://www.youtube.com/@Heat_In_The_Desert_Guy">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
               Subscribe on YouTube
             </a>
